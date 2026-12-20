@@ -55,7 +55,6 @@ export function PhotoUploader({
 
       const { photo } = await res.json();
 
-      // Indexa rostos pela foto limpa original no navegador
       try {
         setProgress(
           `Mapeando rostos com IA (${i + 1} de ${fileList.length})...`
@@ -77,18 +76,23 @@ export function PhotoUploader({
     router.refresh();
   }
 
-  async function handleIndexPending() {
-    const pending = initialPhotos.filter((p) => !p.facesIndexed);
-    if (pending.length === 0) return;
+  async function handleIndexAll(onlyPending: boolean) {
+    const target = onlyPending
+      ? initialPhotos.filter((p) => !p.facesIndexed)
+      : initialPhotos;
+    if (target.length === 0) return;
 
     setIndexing(true);
     setError("");
 
     try {
-      for (let i = 0; i < pending.length; i++) {
-        const p = pending[i];
-        setProgress(`IA escaneando foto ${i + 1} de ${pending.length}...`);
-        const descriptors = await extractAllFaceDescriptors(p.previewUrl);
+      for (let i = 0; i < target.length; i++) {
+        const p = target[i];
+        setProgress(
+          `IA analisando foto original em quadrantes (${i + 1} de ${target.length})...`
+        );
+        // Usa a foto original limpa (sem marca d'água) para máxima precisão
+        const descriptors = await extractAllFaceDescriptors(`/api/download/${p.id}`);
         await fetch(`/api/photos/${p.id}/faces`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -120,8 +124,8 @@ export function PhotoUploader({
           Enviar Fotos para este Evento
         </h2>
         <p className="text-sm text-zinc-500">
-          A marca d&apos;água e o reconhecimento facial por IA são aplicados
-          automaticamente no envio.
+          A marca d&apos;água e o reconhecimento facial em alta resolução são
+          aplicados automaticamente no envio.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-3">
@@ -141,12 +145,25 @@ export function PhotoUploader({
             <button
               type="button"
               disabled={indexing || uploading}
-              onClick={handleIndexPending}
+              onClick={() => handleIndexAll(true)}
               className="bg-zinc-900 hover:bg-zinc-800 text-white font-semibold px-5 py-3 rounded-xl transition"
             >
               {indexing
                 ? "Indexando..."
-                : `🤖 Indexar Rostos com IA (${pendingCount})`}
+                : `🤖 Indexar Pendentes (${pendingCount})`}
+            </button>
+          )}
+
+          {initialPhotos.length > 0 && (
+            <button
+              type="button"
+              disabled={indexing || uploading}
+              onClick={() => handleIndexAll(false)}
+              className="bg-zinc-100 hover:bg-zinc-200 text-zinc-800 font-semibold px-4 py-3 rounded-xl transition text-sm"
+            >
+              {indexing
+                ? "Reindexando..."
+                : "🔄 Reindexar Todas (Alta Precisão)"}
             </button>
           )}
         </div>

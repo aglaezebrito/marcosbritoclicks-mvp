@@ -48,7 +48,7 @@ export async function POST(
       select: { photoId: true, descriptor: true },
     });
 
-    const THRESHOLD = 0.58;
+    const THRESHOLD = 0.52;
     const bestByPhoto = new Map<string, number>();
 
     for (const emb of embeddings) {

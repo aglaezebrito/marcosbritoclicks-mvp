@@ -69,7 +69,7 @@ export async function loadFaceModels(): Promise<FaceApiGlobal> {
 
 export async function fileOrUrlToCanvas(
   source: File | string,
-  maxDim = 1000
+  maxDim = 2000
 ): Promise<HTMLCanvasElement> {
   const url = typeof source === "string" ? source : URL.createObjectURL(source);
   try {
@@ -95,18 +95,70 @@ export async function fileOrUrlToCanvas(
   }
 }
 
+function cropToCanvas(
+  src: HTMLCanvasElement,
+  sx: number,
+  sy: number,
+  sw: number,
+  sh: number,
+  targetMax = 960
+): HTMLCanvasElement {
+  const scale = Math.min(1, targetMax / Math.max(sw, sh));
+  const out = document.createElement("canvas");
+  out.width = Math.max(1, Math.round(sw * scale));
+  out.height = Math.max(1, Math.round(sh * scale));
+  const ctx = out.getContext("2d");
+  if (ctx) ctx.drawImage(src, sx, sy, sw, sh, 0, 0, out.width, out.height);
+  return out;
+}
+
+function euclidean(a: number[], b: number[]): number {
+  let sum = 0;
+  for (let i = 0; i < a.length; i++) {
+    const diff = a[i] - b[i];
+    sum += diff * diff;
+  }
+  return Math.sqrt(sum);
+}
+
 export async function extractAllFaceDescriptors(
   source: File | string
 ): Promise<number[][]> {
   const faceapi = await loadFaceModels();
-  const canvas = await fileOrUrlToCanvas(source, 1000);
-  const options = new faceapi.SsdMobilenetv1Options({ minConfidence: 0.42 });
-  const results = await faceapi
-    .detectAllFaces(canvas, options)
-    .withFaceLandmarks()
-    .withFaceDescriptors();
+  const full = await fileOrUrlToCanvas(source, 2000);
+  const w = full.width;
+  const h = full.height;
 
-  return results.map((r) => Array.from(r.descriptor));
+  // Foto inteira + 4 quadrantes com 20% de sobreposição para achar rostos distantes
+  const tw = Math.round(w * 0.6);
+  const th = Math.round(h * 0.6);
+  const frames: HTMLCanvasElement[] = [
+    cropToCanvas(full, 0, 0, w, h, 1000),
+    cropToCanvas(full, 0, 0, tw, th, 960),
+    cropToCanvas(full, w - tw, 0, tw, th, 960),
+    cropToCanvas(full, 0, h - th, tw, th, 960),
+    cropToCanvas(full, w - tw, h - th, tw, th, 960),
+  ];
+
+  const options = new faceapi.SsdMobilenetv1Options({ minConfidence: 0.32 });
+  const unique: number[][] = [];
+
+  for (const frame of frames) {
+    const results = await faceapi
+      .detectAllFaces(frame, options)
+      .withFaceLandmarks()
+      .withFaceDescriptors();
+
+    for (const r of results) {
+      const vec = Array.from(r.descriptor);
+      const alreadyExists = unique.some((u) => euclidean(u, vec) < 0.42);
+      if (!alreadyExists) {
+        unique.push(vec);
+      }
+    }
+  }
+
+  return unique;
 }
 
 export async function extractMainFaceDescriptor(
@@ -116,9 +168,9 @@ export async function extractMainFaceDescriptor(
   const canvas =
     source instanceof HTMLCanvasElement
       ? source
-      : await fileOrUrlToCanvas(source, 800);
+      : await fileOrUrlToCanvas(source, 900);
 
-  const options = new faceapi.SsdMobilenetv1Options({ minConfidence: 0.45 });
+  const options = new faceapi.SsdMobilenetv1Options({ minConfidence: 0.4 });
   const results = await faceapi
     .detectAllFaces(canvas, options)
     .withFaceLandmarks()
@@ -126,7 +178,6 @@ export async function extractMainFaceDescriptor(
 
   if (results.length === 0) return null;
 
-  // Escolhe o maior rosto da selfie
   results.sort(
     (a, b) =>
       b.detection.box.width * b.detection.box.height -
