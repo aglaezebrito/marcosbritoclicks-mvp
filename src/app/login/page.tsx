@@ -35,50 +35,61 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-zinc-50 px-4">
+    <main className="min-h-screen flex items-center justify-center bg-[#09090B] px-4">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-md bg-white p-8 rounded-2xl shadow-sm border border-zinc-200 space-y-4"
+        className="w-full max-w-md bg-[#121216] p-8 rounded-2xl border border-[#D4AF37]/30 space-y-4 shadow-2xl"
       >
-        <h1 className="text-2xl font-bold text-zinc-900">Entrar</h1>
+        <h1
+          style={{ fontFamily: "var(--font-cormorant), serif" }}
+          className="text-3xl font-semibold text-[#E6C97A]"
+        >
+          Entrar
+        </h1>
 
         {error && (
-          <p className="text-sm text-red-600 bg-red-50 p-3 rounded-lg">{error}</p>
+          <p className="text-sm text-red-300 bg-red-500/10 border border-red-500/30 p-3 rounded-lg">
+            {error}
+          </p>
         )}
 
         <div>
-          <label className="block text-sm font-medium mb-1">E-mail</label>
+          <label className="block text-xs font-medium text-zinc-400 mb-1">
+            E-mail
+          </label>
           <input
             type="email"
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full border border-zinc-300 rounded-lg px-3 py-2"
+            className="w-full bg-[#18181D] border border-zinc-700 text-zinc-100 rounded-lg px-3 py-2.5 focus:outline-none focus:border-[#D4AF37]"
           />
         </div>
 
         <div>
-          <label className="block text-sm font-medium mb-1">Senha</label>
+          <label className="block text-xs font-medium text-zinc-400 mb-1">
+            Senha
+          </label>
           <input
             type="password"
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full border border-zinc-300 rounded-lg px-3 py-2"
+            className="w-full bg-[#18181D] border border-zinc-700 text-zinc-100 rounded-lg px-3 py-2.5 focus:outline-none focus:border-[#D4AF37]"
           />
         </div>
 
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-2.5 rounded-lg transition"
+          className="w-full bg-gradient-to-r from-[#C59B38] via-[#DFBD69] to-[#B88B28] hover:brightness-110 text-zinc-950 font-bold py-2.5 rounded-lg transition cursor-pointer"
         >
           {loading ? "Entrando..." : "Entrar"}
         </button>
 
-        <p className="text-sm text-center text-zinc-600">
+        <p className="text-sm text-center text-zinc-400">
           Ainda não tem conta?{" "}
-          <Link href="/register" className="text-orange-600 font-medium underline">
+          <Link href="/register" className="text-[#E6C97A] font-medium underline">
             Cadastre-se
           </Link>
         </p>

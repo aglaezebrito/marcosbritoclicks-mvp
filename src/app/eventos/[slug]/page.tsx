@@ -26,18 +26,23 @@ export default async function EventPublicPage({
   }
 
   return (
-    <main className="min-h-screen bg-zinc-50 py-8 px-4">
+    <main className="min-h-screen bg-[#09090B] py-8 px-4">
       <div className="max-w-6xl mx-auto space-y-6">
-        <div className="bg-zinc-900 text-white rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div className="bg-[#121216] border border-[#D4AF37]/30 text-zinc-100 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div className="space-y-2">
             <Link
               href="/"
-              className="text-xs font-semibold text-orange-400 hover:underline"
+              className="text-xs font-semibold text-[#E6C97A] hover:underline"
             >
               ← Voltar para todos os eventos
             </Link>
-            <h1 className="text-2xl sm:text-3xl font-extrabold">{event.title}</h1>
-            <p className="text-sm text-zinc-300">
+            <h1
+              style={{ fontFamily: "var(--font-cormorant), serif" }}
+              className="text-3xl sm:text-4xl font-semibold text-zinc-100"
+            >
+              {event.title}
+            </h1>
+            <p className="text-sm text-zinc-400">
               📍 {event.city}/{event.state} • 📅{" "}
               {new Date(event.eventDate).toLocaleDateString("pt-BR")} • 📷{" "}
               {event.photographer.name}
@@ -49,9 +54,9 @@ export default async function EventPublicPage({
             )}
           </div>
 
-          <div className="bg-zinc-800 px-5 py-3 rounded-xl text-center shrink-0">
+          <div className="bg-[#18181D] border border-[#D4AF37]/30 px-6 py-3.5 rounded-xl text-center shrink-0">
             <p className="text-xs text-zinc-400">Fotos disponíveis</p>
-            <p className="text-2xl font-extrabold text-orange-400">
+            <p className="text-2xl font-extrabold text-[#E6C97A]">
               {event.photos.length}
             </p>
           </div>

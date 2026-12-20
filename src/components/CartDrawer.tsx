@@ -25,16 +25,16 @@ export function CartDrawer() {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-xs">
-      <div className="w-full max-w-md bg-white h-full flex flex-col shadow-2xl">
-        <div className="p-5 border-b border-zinc-200 flex items-center justify-between">
-          <h2 className="text-lg font-bold text-zinc-900">
+    <div className="fixed inset-0 z-50 flex justify-end bg-black/75 backdrop-blur-xs">
+      <div className="w-full max-w-md bg-[#121216] border-l border-[#D4AF37]/25 h-full flex flex-col shadow-2xl">
+        <div className="p-5 border-b border-zinc-800 flex items-center justify-between">
+          <h2 className="text-lg font-bold text-[#E6C97A]">
             Seu Carrinho ({items.length})
           </h2>
           <button
             type="button"
             onClick={() => setIsOpen(false)}
-            className="text-zinc-500 hover:text-zinc-900 text-sm font-semibold px-2 py-1"
+            className="text-zinc-400 hover:text-white text-sm font-semibold px-2 py-1"
           >
             Fechar ✕
           </button>
@@ -42,7 +42,7 @@ export function CartDrawer() {
 
         <div className="flex-1 overflow-y-auto p-5 space-y-3">
           {items.length === 0 ? (
-            <div className="text-center py-16 text-zinc-500 text-sm">
+            <div className="text-center py-16 text-zinc-400 text-sm">
               Seu carrinho está vazio.
               <br />
               Escolha suas fotos na galeria de um evento!
@@ -51,7 +51,7 @@ export function CartDrawer() {
             items.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center gap-3 p-3 rounded-xl border border-zinc-200 bg-zinc-50"
+                className="flex items-center gap-3 p-3 rounded-xl border border-zinc-800 bg-[#18181D]"
               >
                 <img
                   src={item.previewUrl}
@@ -63,18 +63,18 @@ export function CartDrawer() {
                   <Link
                     href={`/eventos/${item.eventSlug}`}
                     onClick={() => setIsOpen(false)}
-                    className="text-sm font-semibold text-zinc-900 truncate block hover:underline"
+                    className="text-sm font-semibold text-zinc-100 truncate block hover:text-[#E6C97A]"
                   >
                     {item.eventTitle}
                   </Link>
-                  <p className="text-sm font-bold text-orange-600">
+                  <p className="text-sm font-bold text-[#E6C97A]">
                     R$ {(item.priceCents / 100).toFixed(2).replace(".", ",")}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => removeItem(item.id)}
-                  className="text-xs text-red-600 hover:underline px-2"
+                  className="text-xs text-red-400 hover:underline px-2"
                 >
                   Remover
                 </button>
@@ -84,16 +84,16 @@ export function CartDrawer() {
         </div>
 
         {items.length > 0 && (
-          <div className="p-5 border-t border-zinc-200 bg-zinc-50 space-y-2.5">
+          <div className="p-5 border-t border-zinc-800 bg-[#0F0F13] space-y-2.5">
             {discountCents > 0 && (
               <>
-                <div className="flex justify-between text-xs text-zinc-500">
+                <div className="flex justify-between text-xs text-zinc-400">
                   <span>Subtotal</span>
                   <span>
                     R$ {(subtotalCents / 100).toFixed(2).replace(".", ",")}
                   </span>
                 </div>
-                <div className="flex justify-between text-xs font-semibold text-green-600">
+                <div className="flex justify-between text-xs font-semibold text-emerald-400">
                   <span>Desconto Pacote</span>
                   <span>
                     - R$ {(discountCents / 100).toFixed(2).replace(".", ",")}
@@ -102,15 +102,17 @@ export function CartDrawer() {
               </>
             )}
 
-            <div className="flex items-center justify-between text-base font-bold text-zinc-900">
+            <div className="flex items-center justify-between text-base font-bold text-zinc-100">
               <span>Total</span>
-              <span>R$ {(totalCents / 100).toFixed(2).replace(".", ",")}</span>
+              <span className="text-[#E6C97A]">
+                R$ {(totalCents / 100).toFixed(2).replace(".", ",")}
+              </span>
             </div>
 
             <button
               type="button"
               onClick={handleCheckout}
-              className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 rounded-xl transition"
+              className="w-full bg-gradient-to-r from-[#C59B38] via-[#DFBD69] to-[#B88B28] hover:brightness-110 text-zinc-950 font-bold py-3 rounded-xl transition cursor-pointer"
             >
               Finalizar Compra
             </button>
@@ -118,7 +120,7 @@ export function CartDrawer() {
             <button
               type="button"
               onClick={clearCart}
-              className="w-full text-xs text-zinc-500 hover:text-zinc-800 underline"
+              className="w-full text-xs text-zinc-500 hover:text-zinc-300 underline"
             >
               Limpar carrinho
             </button>

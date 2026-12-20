@@ -20,14 +20,17 @@ export default async function DashboardPage() {
   });
 
   return (
-    <main className="min-h-screen bg-zinc-50 py-10 px-4">
+    <main className="min-h-screen bg-[#09090B] py-10 px-4">
       <div className="max-w-5xl mx-auto space-y-8">
         <header className="flex items-center justify-between">
           <div>
-            <h1 className="text-2xl font-bold text-zinc-900">
+            <h1
+              style={{ fontFamily: "var(--font-cormorant), serif" }}
+              className="text-3xl font-semibold text-zinc-100"
+            >
               Painel do Fotógrafo
             </h1>
-            <p className="text-sm text-zinc-600">Olá, {session.name}</p>
+            <p className="text-sm text-zinc-400">Olá, {session.name}</p>
           </div>
           <LogoutButton />
         </header>
@@ -35,7 +38,7 @@ export default async function DashboardPage() {
         <CreateEventForm />
 
         <section className="space-y-4">
-          <h2 className="text-lg font-bold text-zinc-900">Meus Eventos</h2>
+          <h2 className="text-lg font-bold text-zinc-100">Meus Eventos</h2>
           {events.length === 0 ? (
             <p className="text-zinc-500 text-sm">
               Você ainda não criou nenhum evento.
@@ -45,28 +48,28 @@ export default async function DashboardPage() {
               {events.map((ev) => (
                 <div
                   key={ev.id}
-                  className="bg-white p-5 rounded-xl border border-zinc-200 flex flex-col justify-between"
+                  className="bg-[#121216] p-5 rounded-xl border border-zinc-800 flex flex-col justify-between"
                 >
                   <div>
-                    <span className="text-xs font-semibold uppercase text-orange-600">
+                    <span className="text-xs font-semibold uppercase tracking-wider text-[#E6C97A]">
                       {ev.category}
                     </span>
-                    <h3 className="text-lg font-bold text-zinc-900 mt-1">
+                    <h3 className="text-lg font-bold text-zinc-100 mt-1">
                       {ev.title}
                     </h3>
-                    <p className="text-sm text-zinc-500">
+                    <p className="text-sm text-zinc-400">
                       {ev.city}/{ev.state} •{" "}
                       {new Date(ev.eventDate).toLocaleDateString("pt-BR")}
                     </p>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-zinc-100 flex items-center justify-between text-sm">
-                    <span className="text-zinc-600">
+                  <div className="mt-4 pt-3 border-t border-zinc-800 flex items-center justify-between text-sm">
+                    <span className="text-zinc-400">
                       {ev._count.photos} fotos • R${" "}
                       {(ev.defaultPrice / 100).toFixed(2).replace(".", ",")}
                     </span>
                     <Link
                       href={`/dashboard/events/${ev.id}`}
-                      className="bg-orange-50 text-orange-600 hover:bg-orange-100 font-semibold px-3 py-1.5 rounded-lg transition"
+                      className="bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#E6C97A] hover:bg-[#D4AF37]/25 font-semibold px-3 py-1.5 rounded-lg transition"
                     >
                       Gerenciar Fotos →
                     </Link>

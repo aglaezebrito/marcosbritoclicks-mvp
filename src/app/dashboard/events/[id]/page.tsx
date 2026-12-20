@@ -37,20 +37,23 @@ export default async function ManageEventPhotosPage({
   }
 
   return (
-    <main className="min-h-screen bg-zinc-50 py-10 px-4">
+    <main className="min-h-screen bg-[#09090B] py-10 px-4">
       <div className="max-w-6xl mx-auto space-y-6">
         <div className="flex items-center justify-between flex-wrap gap-3">
           <div>
             <Link
               href="/dashboard"
-              className="text-sm text-orange-600 hover:underline font-medium"
+              className="text-sm text-[#E6C97A] hover:underline font-medium"
             >
               ← Voltar ao Painel
             </Link>
-            <h1 className="text-2xl font-bold text-zinc-900 mt-1">
+            <h1
+              style={{ fontFamily: "var(--font-cormorant), serif" }}
+              className="text-3xl font-semibold text-zinc-100 mt-1"
+            >
               {event.title}
             </h1>
-            <p className="text-sm text-zinc-500">
+            <p className="text-sm text-zinc-400">
               {event.city}/{event.state} •{" "}
               {new Date(event.eventDate).toLocaleDateString("pt-BR")} • R${" "}
               {(event.defaultPrice / 100).toFixed(2).replace(".", ",")}
@@ -60,7 +63,7 @@ export default async function ManageEventPhotosPage({
           </div>
           <Link
             href={`/eventos/${event.slug}`}
-            className="text-sm font-semibold text-orange-600 bg-orange-50 px-4 py-2 rounded-xl hover:bg-orange-100"
+            className="text-sm font-semibold text-[#E6C97A] bg-[#D4AF37]/15 border border-[#D4AF37]/30 px-4 py-2 rounded-xl hover:bg-[#D4AF37]/25"
           >
             Ver página pública →
           </Link>

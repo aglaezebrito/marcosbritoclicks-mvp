@@ -56,19 +56,19 @@ export function EventGalleryClient({
   return (
     <>
       {bundleDiscountPct > 0 && (
-        <div className="bg-orange-50 border border-orange-200 text-orange-800 px-4 py-3 rounded-xl text-sm font-medium">
+        <div className="bg-[#D4AF37]/10 border border-[#D4AF37]/30 text-[#E6C97A] px-4 py-3 rounded-xl text-sm font-medium">
           🎁 <strong>Promoção Pacote:</strong> Leve {bundleMinQty} ou mais fotos
           deste evento e ganhe <strong>{bundleDiscountPct}% de desconto</strong>{" "}
           automaticamente no carrinho!
         </div>
       )}
 
-      <div className="bg-white p-4 rounded-2xl border border-zinc-200 flex flex-wrap items-center justify-between gap-4">
+      <div className="bg-[#121216] p-4 rounded-2xl border border-zinc-800 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
             onClick={() => setShowSelfieModal(true)}
-            className="bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition flex items-center gap-2"
+            className="bg-gradient-to-r from-[#C59B38] via-[#DFBD69] to-[#B88B28] hover:brightness-110 text-zinc-950 text-sm font-bold px-5 py-2.5 rounded-xl transition flex items-center gap-2 cursor-pointer"
           >
             <span>🤳</span>
             <span>Buscar minhas fotos por Selfie (IA)</span>
@@ -78,7 +78,7 @@ export function EventGalleryClient({
             <button
               type="button"
               onClick={() => setMatchedIds(null)}
-              className="text-sm font-semibold text-orange-600 bg-orange-50 px-3 py-2 rounded-xl hover:bg-orange-100"
+              className="text-sm font-semibold text-[#E6C97A] bg-[#D4AF37]/15 border border-[#D4AF37]/30 px-3 py-2 rounded-xl hover:bg-[#D4AF37]/25"
             >
               ✕ Limpar filtro IA ({visiblePhotos.length} encontrada(s))
             </button>
@@ -88,21 +88,21 @@ export function EventGalleryClient({
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="text-sm font-semibold text-orange-600 hover:underline"
+          className="text-sm font-semibold text-[#E6C97A] hover:underline"
         >
           Abrir carrinho →
         </button>
       </div>
 
       {matchedIds && (
-        <div className="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-xl text-sm font-medium">
+        <div className="bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 px-4 py-3 rounded-xl text-sm font-medium">
           ✨ Reconhecimento facial encontrou <strong>{visiblePhotos.length}</strong>{" "}
           foto(s) compatível(is) com o seu rosto!
         </div>
       )}
 
       {visiblePhotos.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-zinc-200 p-12 text-center text-zinc-500">
+        <div className="bg-[#121216] rounded-2xl border border-zinc-800 p-12 text-center text-zinc-400">
           O fotógrafo ainda não publicou fotos neste evento. Volte em breve!
         </div>
       ) : (
@@ -112,14 +112,16 @@ export function EventGalleryClient({
             return (
               <div
                 key={photo.id}
-                className={`bg-white rounded-xl border overflow-hidden flex flex-col transition ${
-                  inCart ? "border-orange-500 ring-2 ring-orange-200" : "border-zinc-200"
+                className={`bg-[#121216] rounded-xl border overflow-hidden flex flex-col transition ${
+                  inCart
+                    ? "border-[#D4AF37] ring-2 ring-[#D4AF37]/30"
+                    : "border-zinc-800 hover:border-zinc-700"
                 }`}
               >
                 <button
                   type="button"
                   onClick={() => setSelectedPhoto(photo)}
-                  className="aspect-[4/3] bg-zinc-100 overflow-hidden cursor-zoom-in"
+                  className="aspect-[4/3] bg-[#18181D] overflow-hidden cursor-zoom-in"
                 >
                   <img
                     src={photo.previewUrl}
@@ -131,16 +133,16 @@ export function EventGalleryClient({
                 </button>
 
                 <div className="p-3 flex items-center justify-between gap-2">
-                  <span className="text-sm font-bold text-zinc-900">
+                  <span className="text-sm font-bold text-zinc-100">
                     R$ {(photo.priceCents / 100).toFixed(2).replace(".", ",")}
                   </span>
                   <button
                     type="button"
                     onClick={() => toggleCart(photo)}
-                    className={`text-xs font-semibold px-3 py-1.5 rounded-lg transition ${
+                    className={`text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer ${
                       inCart
-                        ? "bg-green-100 text-green-700 hover:bg-green-200"
-                        : "bg-orange-500 hover:bg-orange-600 text-white"
+                        ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/40"
+                        : "bg-gradient-to-r from-[#C59B38] to-[#DFBD69] text-zinc-950 hover:brightness-110"
                     }`}
                   >
                     {inCart ? "✓ No carrinho" : "+ Comprar"}
@@ -166,13 +168,13 @@ export function EventGalleryClient({
       {selectedPhoto && (
         <div
           onClick={() => setSelectedPhoto(null)}
-          className="fixed inset-0 z-50 bg-black/85 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 bg-black/90 flex items-center justify-center p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="max-w-4xl w-full bg-zinc-900 rounded-2xl overflow-hidden shadow-2xl"
+            className="max-w-4xl w-full bg-[#121216] border border-[#D4AF37]/30 rounded-2xl overflow-hidden shadow-2xl"
           >
-            <div className="p-3 flex items-center justify-between text-white border-b border-zinc-800">
+            <div className="p-3.5 flex items-center justify-between text-zinc-100 border-b border-zinc-800">
               <span className="text-sm font-medium">{eventTitle}</span>
               <button
                 type="button"
@@ -191,18 +193,18 @@ export function EventGalleryClient({
                 className="max-h-[70vh] w-auto object-contain select-none"
               />
             </div>
-            <div className="p-4 flex items-center justify-between bg-zinc-900 text-white">
-              <span className="text-lg font-bold">
+            <div className="p-4 flex items-center justify-between bg-[#121216] border-t border-zinc-800 text-zinc-100">
+              <span className="text-lg font-bold text-[#E6C97A]">
                 R${" "}
                 {(selectedPhoto.priceCents / 100).toFixed(2).replace(".", ",")}
               </span>
               <button
                 type="button"
                 onClick={() => toggleCart(selectedPhoto)}
-                className={`font-semibold px-5 py-2.5 rounded-xl transition ${
+                className={`font-bold px-5 py-2.5 rounded-xl transition cursor-pointer ${
                   hasItem(selectedPhoto.id)
-                    ? "bg-green-600 hover:bg-green-700 text-white"
-                    : "bg-orange-500 hover:bg-orange-600 text-white"
+                    ? "bg-emerald-600 hover:bg-emerald-700 text-white"
+                    : "bg-gradient-to-r from-[#C59B38] to-[#DFBD69] text-zinc-950 hover:brightness-110"
                 }`}
               >
                 {hasItem(selectedPhoto.id)

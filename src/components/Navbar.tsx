@@ -16,19 +16,30 @@ export function Navbar({ user }: { user: SessionPayload | null }) {
   }
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-zinc-200">
+    <header className="sticky top-0 z-40 bg-[#09090B]/90 backdrop-blur-md border-b border-[#D4AF37]/20">
       <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2 font-extrabold text-xl">
-          <span className="bg-orange-500 text-white px-2.5 py-1 rounded-lg text-sm">
-            MBC
+        <Link href="/" className="flex items-center gap-2.5 group">
+          <span
+            style={{ fontFamily: "var(--font-cormorant), serif" }}
+            className="w-9 h-9 rounded-full border border-[#D4AF37]/60 bg-[#141418] flex items-center justify-center text-base font-bold text-[#E6C97A] group-hover:border-[#E6C97A] transition"
+          >
+            MB
           </span>
-          <span className="text-zinc-900 tracking-tight">
-            Marcos Brito <span className="text-orange-500">Clicks</span>
-          </span>
+          <div className="leading-tight">
+            <span className="block text-xs sm:text-sm font-light tracking-[0.22em] text-zinc-100 uppercase">
+              Marcos Brito
+            </span>
+            <span className="block text-[10px] font-semibold tracking-[0.35em] text-[#D4AF37] uppercase">
+              Clicks
+            </span>
+          </div>
         </Link>
 
-        <nav className="flex items-center gap-3 sm:gap-5 text-sm font-medium">
-          <Link href="/" className="text-zinc-600 hover:text-zinc-900 hidden sm:inline">
+        <nav className="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm font-medium">
+          <Link
+            href="/"
+            className="text-zinc-300 hover:text-[#E6C97A] transition hidden sm:inline"
+          >
             Eventos
           </Link>
 
@@ -36,14 +47,14 @@ export function Navbar({ user }: { user: SessionPayload | null }) {
             <>
               <Link
                 href="/meus-pedidos"
-                className="text-zinc-700 hover:text-orange-600"
+                className="text-zinc-300 hover:text-[#E6C97A] transition"
               >
                 Meus Pedidos
               </Link>
               {(user.role === "PHOTOGRAPHER" || user.role === "ADMIN") && (
                 <Link
                   href="/dashboard"
-                  className="text-zinc-700 hover:text-orange-600 font-semibold"
+                  className="text-[#E6C97A] hover:text-[#F5E1A4] font-semibold transition"
                 >
                   Painel
                 </Link>
@@ -51,19 +62,22 @@ export function Navbar({ user }: { user: SessionPayload | null }) {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="text-xs text-zinc-500 hover:text-red-600 underline"
+                className="text-xs text-zinc-400 hover:text-red-400 underline"
               >
                 Sair
               </button>
             </>
           ) : (
             <>
-              <Link href="/login" className="text-zinc-700 hover:text-zinc-900">
+              <Link
+                href="/login"
+                className="text-zinc-300 hover:text-[#E6C97A] transition"
+              >
                 Entrar
               </Link>
               <Link
                 href="/register"
-                className="bg-zinc-900 hover:bg-zinc-800 text-white px-3.5 py-2 rounded-lg transition hidden sm:inline-block"
+                className="border border-[#D4AF37]/50 text-[#E6C97A] hover:bg-[#D4AF37]/10 px-3.5 py-1.5 rounded-lg transition hidden sm:inline-block"
               >
                 Sou Fotógrafo
               </Link>
@@ -73,11 +87,11 @@ export function Navbar({ user }: { user: SessionPayload | null }) {
           <button
             type="button"
             onClick={() => setIsOpen(true)}
-            className="relative bg-orange-50 hover:bg-orange-100 text-orange-700 font-semibold px-3.5 py-2 rounded-lg transition flex items-center gap-1.5"
+            className="relative bg-[#16161B] hover:bg-[#1E1E25] border border-[#D4AF37]/40 text-[#E6C97A] font-semibold px-3.5 py-2 rounded-lg transition flex items-center gap-1.5"
           >
             <span>🛒</span>
             <span className="hidden sm:inline">Carrinho</span>
-            <span className="bg-orange-500 text-white text-xs font-bold px-1.5 py-0.5 rounded-full">
+            <span className="bg-gradient-to-r from-[#D4AF37] to-[#B88B28] text-zinc-950 text-xs font-bold px-1.5 py-0.5 rounded-full">
               {items.length}
             </span>
           </button>

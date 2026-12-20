@@ -14,16 +14,21 @@ export default async function MyOrdersPage() {
   });
 
   return (
-    <main className="min-h-screen bg-zinc-50 py-10 px-4">
+    <main className="min-h-screen bg-[#09090B] py-10 px-4">
       <div className="max-w-4xl mx-auto space-y-6">
-        <h1 className="text-2xl font-bold text-zinc-900">Meus Pedidos</h1>
+        <h1
+          style={{ fontFamily: "var(--font-cormorant), serif" }}
+          className="text-3xl font-semibold text-zinc-100"
+        >
+          Meus Pedidos
+        </h1>
 
         {orders.length === 0 ? (
-          <div className="bg-white p-10 rounded-2xl border border-zinc-200 text-center space-y-4">
-            <p className="text-zinc-500">Você ainda não realizou nenhum pedido.</p>
+          <div className="bg-[#121216] p-10 rounded-2xl border border-zinc-800 text-center space-y-4">
+            <p className="text-zinc-400">Você ainda não realizou nenhum pedido.</p>
             <Link
               href="/"
-              className="inline-block bg-orange-500 text-white font-semibold px-5 py-2.5 rounded-xl"
+              className="inline-block bg-gradient-to-r from-[#C59B38] to-[#DFBD69] text-zinc-950 font-bold px-5 py-2.5 rounded-xl"
             >
               Ver Eventos
             </Link>
@@ -34,13 +39,13 @@ export default async function MyOrdersPage() {
               <Link
                 key={order.id}
                 href={`/meus-pedidos/${order.id}`}
-                className="block bg-white p-5 rounded-2xl border border-zinc-200 hover:border-orange-400 transition flex items-center justify-between"
+                className="bg-[#121216] p-5 rounded-2xl border border-zinc-800 hover:border-[#D4AF37]/60 transition flex items-center justify-between"
               >
                 <div>
-                  <p className="font-bold text-zinc-900">
+                  <p className="font-bold text-zinc-100">
                     Pedido #{order.id.slice(0, 8)}
                   </p>
-                  <p className="text-sm text-zinc-500">
+                  <p className="text-sm text-zinc-400">
                     {order._count.items} foto(s) •{" "}
                     {new Date(order.createdAt).toLocaleString("pt-BR")}
                   </p>
@@ -49,13 +54,13 @@ export default async function MyOrdersPage() {
                   <span
                     className={`inline-block text-xs font-bold px-2.5 py-1 rounded-full ${
                       order.status === "PAID"
-                        ? "bg-green-100 text-green-700"
-                        : "bg-amber-100 text-amber-700"
+                        ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
+                        : "bg-amber-500/15 text-amber-300 border border-amber-500/30"
                     }`}
                   >
                     {order.status === "PAID" ? "Pago • Liberado" : "Aguardando Pix"}
                   </span>
-                  <p className="font-bold text-zinc-900">
+                  <p className="font-bold text-[#E6C97A]">
                     R$ {(order.totalCents / 100).toFixed(2).replace(".", ",")}
                   </p>
                 </div>

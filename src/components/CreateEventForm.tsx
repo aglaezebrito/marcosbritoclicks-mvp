@@ -48,12 +48,14 @@ export function CreateEventForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-white p-6 rounded-2xl border border-zinc-200 space-y-4"
+      className="bg-[#121216] p-6 rounded-2xl border border-[#D4AF37]/25 space-y-4"
     >
-      <h2 className="text-lg font-bold text-zinc-900">Novo Evento</h2>
+      <h2 className="text-lg font-bold text-[#E6C97A]">Novo Evento</h2>
 
       {error && (
-        <p className="text-sm text-red-600 bg-red-50 p-3 rounded-lg">{error}</p>
+        <p className="text-sm text-red-300 bg-red-500/10 border border-red-500/30 p-3 rounded-lg">
+          {error}
+        </p>
       )}
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -61,12 +63,12 @@ export function CreateEventForm() {
           name="title"
           placeholder="Nome do evento (ex: Maratona SP 2026)"
           required
-          className="border border-zinc-300 rounded-lg px-3 py-2"
+          className="bg-[#18181D] border border-zinc-700 text-zinc-100 placeholder:text-zinc-500 rounded-lg px-3 py-2 focus:outline-none focus:border-[#D4AF37]"
         />
         <select
           name="category"
           required
-          className="border border-zinc-300 rounded-lg px-3 py-2"
+          className="bg-[#18181D] border border-zinc-700 text-zinc-100 rounded-lg px-3 py-2 focus:outline-none focus:border-[#D4AF37]"
         >
           <option value="Corrida">Corrida de Rua</option>
           <option value="Ciclismo">Ciclismo</option>
@@ -78,20 +80,20 @@ export function CreateEventForm() {
           name="city"
           placeholder="Cidade (ex: São Paulo)"
           required
-          className="border border-zinc-300 rounded-lg px-3 py-2"
+          className="bg-[#18181D] border border-zinc-700 text-zinc-100 placeholder:text-zinc-500 rounded-lg px-3 py-2 focus:outline-none focus:border-[#D4AF37]"
         />
         <input
           name="state"
           placeholder="UF (ex: SP)"
           maxLength={2}
           required
-          className="border border-zinc-300 rounded-lg px-3 py-2 uppercase"
+          className="bg-[#18181D] border border-zinc-700 text-zinc-100 placeholder:text-zinc-500 rounded-lg px-3 py-2 uppercase focus:outline-none focus:border-[#D4AF37]"
         />
         <input
           name="eventDate"
           type="date"
           required
-          className="border border-zinc-300 rounded-lg px-3 py-2"
+          className="bg-[#18181D] border border-zinc-700 text-zinc-100 rounded-lg px-3 py-2 focus:outline-none focus:border-[#D4AF37]"
         />
         <input
           name="defaultPriceReais"
@@ -100,7 +102,7 @@ export function CreateEventForm() {
           defaultValue="19.90"
           placeholder="Preço por foto (R$)"
           required
-          className="border border-zinc-300 rounded-lg px-3 py-2"
+          className="bg-[#18181D] border border-zinc-700 text-zinc-100 rounded-lg px-3 py-2 focus:outline-none focus:border-[#D4AF37]"
         />
         <input
           name="bundleMinQty"
@@ -108,7 +110,7 @@ export function CreateEventForm() {
           min={2}
           defaultValue={3}
           placeholder="Qtd. mínima para desconto pacote"
-          className="border border-zinc-300 rounded-lg px-3 py-2"
+          className="bg-[#18181D] border border-zinc-700 text-zinc-100 rounded-lg px-3 py-2 focus:outline-none focus:border-[#D4AF37]"
         />
         <input
           name="bundleDiscountPct"
@@ -117,7 +119,7 @@ export function CreateEventForm() {
           max={80}
           defaultValue={0}
           placeholder="Desconto pacote (%) — 0 = sem desconto"
-          className="border border-zinc-300 rounded-lg px-3 py-2"
+          className="bg-[#18181D] border border-zinc-700 text-zinc-100 rounded-lg px-3 py-2 focus:outline-none focus:border-[#D4AF37]"
         />
       </div>
 
@@ -125,13 +127,13 @@ export function CreateEventForm() {
         name="description"
         placeholder="Descrição opcional do evento..."
         rows={2}
-        className="w-full border border-zinc-300 rounded-lg px-3 py-2"
+        className="w-full bg-[#18181D] border border-zinc-700 text-zinc-100 placeholder:text-zinc-500 rounded-lg px-3 py-2 focus:outline-none focus:border-[#D4AF37]"
       />
 
       <button
         type="submit"
         disabled={loading}
-        className="bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-2.5 rounded-lg transition"
+        className="bg-gradient-to-r from-[#C59B38] via-[#DFBD69] to-[#B88B28] hover:brightness-110 text-zinc-950 font-bold px-6 py-2.5 rounded-lg transition cursor-pointer"
       >
         {loading ? "Salvando..." : "Criar Evento"}
       </button>

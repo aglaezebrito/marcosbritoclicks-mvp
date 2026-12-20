@@ -30,11 +30,11 @@ export function CheckPaymentButton({ orderId }: { orderId: string }) {
         type="button"
         disabled={loading}
         onClick={handleCheck}
-        className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 rounded-xl transition"
+        className="w-full bg-gradient-to-r from-[#C59B38] via-[#DFBD69] to-[#B88B28] hover:brightness-110 text-zinc-950 font-bold py-3 rounded-xl transition cursor-pointer"
       >
         {loading ? "Verificando no banco..." : "🔄 Já paguei o Pix — Liberar Fotos"}
       </button>
-      {msg && <p className="text-xs text-amber-700 text-center">{msg}</p>}
+      {msg && <p className="text-xs text-amber-300 text-center">{msg}</p>}
     </div>
   );
 }

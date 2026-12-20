@@ -150,14 +150,14 @@ export function SelfieSearchModal({
         stopCamera();
         onClose();
       }}
-      className="fixed inset-0 z-50 bg-black/70 backdrop-blur-xs flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md bg-white rounded-2xl p-6 space-y-4 shadow-2xl"
+        className="w-full max-w-md bg-[#121216] border border-[#D4AF37]/30 rounded-2xl p-6 space-y-4 shadow-2xl"
       >
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold text-zinc-900">
+          <h2 className="text-lg font-bold text-[#E6C97A]">
             🤳 Buscar minhas fotos por IA
           </h2>
           <button
@@ -166,13 +166,13 @@ export function SelfieSearchModal({
               stopCamera();
               onClose();
             }}
-            className="text-zinc-500 hover:text-zinc-900 font-semibold"
+            className="text-zinc-400 hover:text-white font-semibold"
           >
             ✕
           </button>
         </div>
 
-        <p className="text-sm text-zinc-600">
+        <p className="text-sm text-zinc-400">
           Tire uma selfie ou envie uma foto do seu rosto. Nossa IA vai encontrar
           suas fotos neste evento automaticamente.
         </p>
@@ -184,13 +184,13 @@ export function SelfieSearchModal({
               autoPlay
               playsInline
               muted
-              className="w-full rounded-xl bg-black aspect-video object-cover -scale-x-100"
+              className="w-full rounded-xl bg-black aspect-video object-cover -scale-x-100 border border-zinc-800"
             />
             <button
               type="button"
               disabled={loading}
               onClick={handleCaptureSelfie}
-              className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 rounded-xl transition"
+              className="w-full bg-gradient-to-r from-[#C59B38] to-[#DFBD69] text-zinc-950 font-bold py-3 rounded-xl transition"
             >
               {loading ? "Analisando..." : "📸 Capturar Selfie e Buscar"}
             </button>
@@ -202,13 +202,13 @@ export function SelfieSearchModal({
             type="button"
             disabled={loading}
             onClick={startCamera}
-            className="w-full bg-zinc-900 hover:bg-zinc-800 text-white font-semibold py-3 rounded-xl transition"
+            className="w-full bg-[#18181D] hover:bg-[#22222A] border border-zinc-700 text-zinc-100 font-semibold py-3 rounded-xl transition"
           >
             📷 Abrir Câmera para Selfie
           </button>
         )}
 
-        <label className="block w-full text-center cursor-pointer bg-orange-50 hover:bg-orange-100 text-orange-700 font-semibold py-3 rounded-xl border border-orange-200 transition">
+        <label className="block w-full text-center cursor-pointer bg-[#D4AF37]/10 hover:bg-[#D4AF37]/20 text-[#E6C97A] font-semibold py-3 rounded-xl border border-[#D4AF37]/30 transition">
           📁 Ou enviar uma foto do aparelho
           <input
             type="file"
@@ -220,13 +220,13 @@ export function SelfieSearchModal({
         </label>
 
         {status && (
-          <p className="text-sm text-center font-medium text-orange-600">
+          <p className="text-sm text-center font-medium text-[#E6C97A]">
             {status}
           </p>
         )}
 
         {error && (
-          <p className="text-sm text-red-600 bg-red-50 p-3 rounded-xl">
+          <p className="text-sm text-red-300 bg-red-500/10 border border-red-500/30 p-3 rounded-xl">
             {error}
           </p>
         )}

@@ -68,7 +68,7 @@ export function PhotoUploader({
           body: JSON.stringify({ descriptors }),
         });
       } catch {
-        // Upload já foi salvo mesmo se IA falhar
+        // Upload já foi salvo
       }
     }
 
@@ -122,6 +122,9 @@ export function PhotoUploader({
     const res = await fetch(`/api/photos/${photoId}`, { method: "DELETE" });
     if (res.ok) {
       router.refresh();
+    } else {
+      const data = await res.json().catch(() => ({}));
+      setError(data.error || "Erro ao excluir foto.");
     }
   }
 
@@ -129,17 +132,17 @@ export function PhotoUploader({
 
   return (
     <div className="space-y-8">
-      <div className="bg-white p-6 rounded-2xl border-2 border-dashed border-orange-300 text-center space-y-3">
-        <h2 className="text-lg font-bold text-zinc-900">
+      <div className="bg-[#121216] p-6 rounded-2xl border-2 border-dashed border-[#D4AF37]/40 text-center space-y-3">
+        <h2 className="text-lg font-bold text-[#E6C97A]">
           Enviar Fotos para este Evento
         </h2>
-        <p className="text-sm text-zinc-500">
+        <p className="text-sm text-zinc-400">
           A marca d&apos;água e o reconhecimento facial em alta resolução são
           aplicados automaticamente no envio.
         </p>
 
         <div className="flex flex-wrap items-center justify-center gap-3">
-          <label className="inline-block cursor-pointer bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded-xl transition">
+          <label className="inline-block cursor-pointer bg-gradient-to-r from-[#C59B38] via-[#DFBD69] to-[#B88B28] hover:brightness-110 text-zinc-950 font-bold px-6 py-3 rounded-xl transition">
             {uploading ? "Processando..." : "Selecionar Fotos"}
             <input
               type="file"
@@ -156,7 +159,7 @@ export function PhotoUploader({
               type="button"
               disabled={indexing || uploading}
               onClick={() => handleIndexAll(true)}
-              className="bg-zinc-900 hover:bg-zinc-800 text-white font-semibold px-5 py-3 rounded-xl transition"
+              className="bg-[#18181D] hover:bg-[#22222A] border border-zinc-700 text-zinc-100 font-semibold px-5 py-3 rounded-xl transition"
             >
               {indexing
                 ? "Indexando..."
@@ -169,7 +172,7 @@ export function PhotoUploader({
               type="button"
               disabled={indexing || uploading}
               onClick={() => handleIndexAll(false)}
-              className="bg-zinc-100 hover:bg-zinc-200 text-zinc-800 font-semibold px-4 py-3 rounded-xl transition text-sm"
+              className="bg-[#18181D] hover:bg-[#22222A] border border-zinc-800 text-zinc-300 font-semibold px-4 py-3 rounded-xl transition text-sm"
             >
               {indexing
                 ? "Reindexando..."
@@ -179,15 +182,17 @@ export function PhotoUploader({
         </div>
 
         {progress && (
-          <p className="text-sm font-medium text-orange-600">{progress}</p>
+          <p className="text-sm font-medium text-[#E6C97A]">{progress}</p>
         )}
         {error && (
-          <p className="text-sm text-red-600 bg-red-50 p-2 rounded-lg">{error}</p>
+          <p className="text-sm text-red-300 bg-red-500/10 border border-red-500/30 p-2 rounded-lg">
+            {error}
+          </p>
         )}
       </div>
 
       <section className="space-y-4">
-        <h3 className="text-lg font-bold text-zinc-900">
+        <h3 className="text-lg font-bold text-zinc-100">
           Fotos Publicadas ({initialPhotos.length})
         </h3>
 
@@ -202,9 +207,9 @@ export function PhotoUploader({
               return (
                 <div
                   key={photo.id}
-                  className="bg-white rounded-xl border border-zinc-200 overflow-hidden flex flex-col"
+                  className="bg-[#121216] rounded-xl border border-zinc-800 overflow-hidden flex flex-col"
                 >
-                  <div className="aspect-[4/3] bg-zinc-100 overflow-hidden relative">
+                  <div className="aspect-[4/3] bg-[#18181D] overflow-hidden relative">
                     <img
                       src={photo.previewUrl}
                       alt="Prévia com marca d'água"
@@ -214,8 +219,8 @@ export function PhotoUploader({
                     <span
                       className={`absolute top-2 right-2 text-[10px] font-bold px-2 py-0.5 rounded-full ${
                         photo.facesIndexed
-                          ? "bg-green-600 text-white"
-                          : "bg-zinc-800/80 text-zinc-200"
+                          ? "bg-emerald-600/90 text-white"
+                          : "bg-zinc-900/90 text-zinc-300"
                       }`}
                     >
                       {photo.facesIndexed
@@ -229,8 +234,8 @@ export function PhotoUploader({
                       onClick={() => handleSetCover(photo.previewUrl)}
                       className={`font-semibold ${
                         isCover
-                          ? "text-orange-600"
-                          : "text-zinc-500 hover:text-zinc-900"
+                          ? "text-[#E6C97A]"
+                          : "text-zinc-400 hover:text-zinc-100"
                       }`}
                     >
                       {isCover ? "★ Capa" : "☆ Usar capa"}
@@ -238,7 +243,7 @@ export function PhotoUploader({
                     <button
                       type="button"
                       onClick={() => handleDelete(photo.id)}
-                      className="text-red-600 hover:underline"
+                      className="text-red-400 hover:underline"
                     >
                       Excluir
                     </button>

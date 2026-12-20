@@ -66,12 +66,12 @@ export function EventSettingsForm({ event }: { event: EventData }) {
   }
 
   return (
-    <div className="bg-white rounded-2xl border border-zinc-200 p-4">
+    <div className="bg-[#121216] rounded-2xl border border-zinc-800 p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <button
           type="button"
           onClick={() => setOpen((v) => !v)}
-          className="text-sm font-semibold text-zinc-800 hover:text-orange-600"
+          className="text-sm font-semibold text-[#E6C97A] hover:underline"
         >
           ⚙️ {open ? "Fechar Configurações do Evento" : "Editar Evento / Promoção de Pacote"}
         </button>
@@ -79,30 +79,30 @@ export function EventSettingsForm({ event }: { event: EventData }) {
           type="button"
           disabled={deleting}
           onClick={handleDelete}
-          className="text-xs font-semibold text-red-600 hover:underline"
+          className="text-xs font-semibold text-red-400 hover:underline"
         >
           {deleting ? "Excluindo..." : "🗑️ Excluir Evento"}
         </button>
       </div>
 
       {open && (
-        <form onSubmit={handleUpdate} className="mt-4 pt-4 border-t border-zinc-100 space-y-4">
+        <form onSubmit={handleUpdate} className="mt-4 pt-4 border-t border-zinc-800 space-y-4">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div>
-              <label className="text-xs text-zinc-500">Título</label>
+              <label className="text-xs text-zinc-400">Título</label>
               <input
                 name="title"
                 defaultValue={event.title}
                 required
-                className="w-full border border-zinc-300 rounded-lg px-3 py-2 text-sm"
+                className="w-full bg-[#18181D] border border-zinc-700 text-zinc-100 rounded-lg px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label className="text-xs text-zinc-500">Categoria</label>
+              <label className="text-xs text-zinc-400">Categoria</label>
               <select
                 name="category"
                 defaultValue={event.category}
-                className="w-full border border-zinc-300 rounded-lg px-3 py-2 text-sm"
+                className="w-full bg-[#18181D] border border-zinc-700 text-zinc-100 rounded-lg px-3 py-2 text-sm"
               >
                 <option value="Corrida">Corrida de Rua</option>
                 <option value="Ciclismo">Ciclismo</option>
@@ -112,64 +112,64 @@ export function EventSettingsForm({ event }: { event: EventData }) {
               </select>
             </div>
             <div>
-              <label className="text-xs text-zinc-500">Cidade</label>
+              <label className="text-xs text-zinc-400">Cidade</label>
               <input
                 name="city"
                 defaultValue={event.city}
                 required
-                className="w-full border border-zinc-300 rounded-lg px-3 py-2 text-sm"
+                className="w-full bg-[#18181D] border border-zinc-700 text-zinc-100 rounded-lg px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label className="text-xs text-zinc-500">UF</label>
+              <label className="text-xs text-zinc-400">UF</label>
               <input
                 name="state"
                 maxLength={2}
                 defaultValue={event.state}
                 required
-                className="w-full border border-zinc-300 rounded-lg px-3 py-2 text-sm uppercase"
+                className="w-full bg-[#18181D] border border-zinc-700 text-zinc-100 rounded-lg px-3 py-2 text-sm uppercase"
               />
             </div>
             <div>
-              <label className="text-xs text-zinc-500">Data</label>
+              <label className="text-xs text-zinc-400">Data</label>
               <input
                 name="eventDate"
                 type="date"
                 defaultValue={event.eventDate.slice(0, 10)}
                 required
-                className="w-full border border-zinc-300 rounded-lg px-3 py-2 text-sm"
+                className="w-full bg-[#18181D] border border-zinc-700 text-zinc-100 rounded-lg px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label className="text-xs text-zinc-500">Preço padrão (R$)</label>
+              <label className="text-xs text-zinc-400">Preço padrão (R$)</label>
               <input
                 name="defaultPriceReais"
                 type="number"
                 step="0.01"
                 defaultValue={(event.defaultPrice / 100).toFixed(2)}
                 required
-                className="w-full border border-zinc-300 rounded-lg px-3 py-2 text-sm"
+                className="w-full bg-[#18181D] border border-zinc-700 text-zinc-100 rounded-lg px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label className="text-xs text-zinc-500">Mínimo de fotos p/ pacote</label>
+              <label className="text-xs text-zinc-400">Mínimo de fotos p/ pacote</label>
               <input
                 name="bundleMinQty"
                 type="number"
                 min={2}
                 defaultValue={event.bundleMinQty}
-                className="w-full border border-zinc-300 rounded-lg px-3 py-2 text-sm"
+                className="w-full bg-[#18181D] border border-zinc-700 text-zinc-100 rounded-lg px-3 py-2 text-sm"
               />
             </div>
             <div>
-              <label className="text-xs text-zinc-500">Desconto do pacote (%)</label>
+              <label className="text-xs text-zinc-400">Desconto do pacote (%)</label>
               <input
                 name="bundleDiscountPct"
                 type="number"
                 min={0}
                 max={80}
                 defaultValue={event.bundleDiscountPct}
-                className="w-full border border-zinc-300 rounded-lg px-3 py-2 text-sm"
+                className="w-full bg-[#18181D] border border-zinc-700 text-zinc-100 rounded-lg px-3 py-2 text-sm"
               />
             </div>
           </div>
@@ -179,10 +179,10 @@ export function EventSettingsForm({ event }: { event: EventData }) {
             defaultValue={event.description || ""}
             rows={2}
             placeholder="Descrição do evento..."
-            className="w-full border border-zinc-300 rounded-lg px-3 py-2 text-sm"
+            className="w-full bg-[#18181D] border border-zinc-700 text-zinc-100 rounded-lg px-3 py-2 text-sm"
           />
 
-          <label className="flex items-center gap-2 text-sm text-zinc-700">
+          <label className="flex items-center gap-2 text-sm text-zinc-300">
             <input
               type="checkbox"
               name="isPublished"
@@ -194,7 +194,7 @@ export function EventSettingsForm({ event }: { event: EventData }) {
           <button
             type="submit"
             disabled={saving}
-            className="bg-orange-500 hover:bg-orange-600 text-white text-sm font-semibold px-5 py-2.5 rounded-lg transition"
+            className="bg-gradient-to-r from-[#C59B38] to-[#DFBD69] text-zinc-950 text-sm font-bold px-5 py-2.5 rounded-lg transition cursor-pointer"
           >
             {saving ? "Salvando..." : "Salvar Alterações"}
           </button>
