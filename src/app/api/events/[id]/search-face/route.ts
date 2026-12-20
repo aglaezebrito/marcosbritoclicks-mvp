@@ -17,10 +17,10 @@ function euclideanDistance(a: number[], b: number[]): number {
 
 export async function POST(
   req: Request,
-  context: { params: Promise<{ slug: string }> }
+  context: { params: Promise<{ id: string }> }
 ) {
   try {
-    const { slug } = await context.params;
+    const { id: slug } = await context.params;
     const body = await req.json();
     const parsed = searchSchema.safeParse(body);
 
