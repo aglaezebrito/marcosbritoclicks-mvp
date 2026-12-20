@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { PhotoUploader } from "@/components/PhotoUploader";
+import { EventSettingsForm } from "@/components/EventSettingsForm";
 
 export default async function ManageEventPhotosPage({
   params,
@@ -38,7 +39,7 @@ export default async function ManageEventPhotosPage({
   return (
     <main className="min-h-screen bg-zinc-50 py-10 px-4">
       <div className="max-w-6xl mx-auto space-y-6">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between flex-wrap gap-3">
           <div>
             <Link
               href="/dashboard"
@@ -51,13 +52,32 @@ export default async function ManageEventPhotosPage({
             </h1>
             <p className="text-sm text-zinc-500">
               {event.city}/{event.state} •{" "}
-              {new Date(event.eventDate).toLocaleDateString("pt-BR")} • Preço
-              padrão: R$ {(event.defaultPrice / 100).toFixed(2).replace(".", ",")}
+              {new Date(event.eventDate).toLocaleDateString("pt-BR")} • R${" "}
+              {(event.defaultPrice / 100).toFixed(2).replace(".", ",")}
+              {event.bundleDiscountPct > 0 &&
+                ` • Pacote ${event.bundleMinQty}+ fotos: -${event.bundleDiscountPct}%`}
             </p>
           </div>
+          <Link
+            href={`/eventos/${event.slug}`}
+            className="text-sm font-semibold text-orange-600 bg-orange-50 px-4 py-2 rounded-xl hover:bg-orange-100"
+          >
+            Ver página pública →
+          </Link>
         </div>
 
-        <PhotoUploader eventId={event.id} initialPhotos={event.photos} />
+        <EventSettingsForm
+          event={{
+            ...event,
+            eventDate: event.eventDate.toISOString(),
+          }}
+        />
+
+        <PhotoUploader
+          eventId={event.id}
+          coverUrl={event.coverUrl}
+          initialPhotos={event.photos}
+        />
       </div>
     </main>
   );

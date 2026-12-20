@@ -47,7 +47,13 @@ export async function POST(
     const photoId = crypto.randomUUID();
     const ext = file.name.split(".").pop() || "jpg";
 
-    const processed = await processAndSavePhoto(buffer, event.id, photoId, ext);
+    const processed = await processAndSavePhoto(
+      buffer,
+      event.id,
+      photoId,
+      ext,
+      file.type
+    );
 
     const photo = await prisma.photo.create({
       data: {

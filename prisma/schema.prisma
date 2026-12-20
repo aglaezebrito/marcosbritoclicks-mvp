@@ -36,20 +36,22 @@ model User {
 }
 
 model Event {
-  id             String   @id @default(uuid())
-  title          String
-  slug           String   @unique
-  description    String?
-  category       String
-  city           String
-  state          String
-  eventDate      DateTime
-  coverUrl       String?
-  defaultPrice   Int      @default(1990)
-  isPublished    Boolean  @default(true)
-  photographerId String
-  createdAt      DateTime @default(now())
-  updatedAt      DateTime @updatedAt
+  id                String   @id @default(uuid())
+  title             String
+  slug              String   @unique
+  description       String?
+  category          String
+  city              String
+  state             String
+  eventDate         DateTime
+  coverUrl          String?
+  defaultPrice      Int      @default(1990)
+  bundleMinQty      Int      @default(3)
+  bundleDiscountPct Int      @default(0)
+  isPublished       Boolean  @default(true)
+  photographerId    String
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
 
   photographer   User            @relation(fields: [photographerId], references: [id])
   photos         Photo[]
@@ -90,14 +92,17 @@ model FaceEmbedding {
 }
 
 model Order {
-  id             String      @id @default(uuid())
-  customerId     String
-  totalCents     Int
-  status         OrderStatus @default(PENDING)
-  paymentGateway String?
-  externalPayId  String?
-  createdAt      DateTime    @default(now())
-  updatedAt      DateTime    @updatedAt
+  id              String      @id @default(uuid())
+  customerId      String
+  totalCents      Int
+  discountCents   Int         @default(0)
+  status          OrderStatus @default(PENDING)
+  paymentGateway  String?
+  externalPayId   String?
+  pixQrCodeBase64 String?
+  pixCopyPaste    String?
+  createdAt       DateTime    @default(now())
+  updatedAt       DateTime    @updatedAt
 
   customer User        @relation(fields: [customerId], references: [id])
   items    OrderItem[]

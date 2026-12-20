@@ -2,6 +2,11 @@ import { NextResponse } from "next/server";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
+import { calculateCartPricing } from "@/lib/pricing";
+import {
+  createMercadoPagoPix,
+  isMercadoPagoEnabled,
+} from "@/lib/mercadopago";
 
 const createOrderSchema = z.object({
   photoIds: z.array(z.string().uuid()).min(1, "Selecione pelo menos 1 foto"),
@@ -30,7 +35,14 @@ export async function POST(req: Request) {
     const uniqueIds = Array.from(new Set(parsed.data.photoIds));
     const photos = await prisma.photo.findMany({
       where: { id: { in: uniqueIds } },
-      select: { id: true, priceCents: true },
+      select: {
+        id: true,
+        priceCents: true,
+        eventId: true,
+        event: {
+          select: { bundleMinQty: true, bundleDiscountPct: true },
+        },
+      },
     });
 
     if (photos.length === 0) {
@@ -40,14 +52,22 @@ export async function POST(req: Request) {
       );
     }
 
-    const totalCents = photos.reduce((acc, p) => acc + p.priceCents, 0);
+    const pricing = calculateCartPricing(
+      photos.map((p) => ({
+        priceCents: p.priceCents,
+        eventId: p.eventId,
+        bundleMinQty: p.event.bundleMinQty,
+        bundleDiscountPct: p.event.bundleDiscountPct,
+      }))
+    );
 
     const order = await prisma.order.create({
       data: {
         customerId: session.userId,
-        totalCents,
+        totalCents: pricing.totalCents,
+        discountCents: pricing.discountCents,
         status: "PENDING",
-        paymentGateway: "sandbox_pix",
+        paymentGateway: isMercadoPagoEnabled() ? "mercadopago" : "sandbox_pix",
         items: {
           create: photos.map((p) => ({
             photoId: p.id,
@@ -57,8 +77,32 @@ export async function POST(req: Request) {
       },
     });
 
+    if (isMercadoPagoEnabled()) {
+      const appUrl = process.env.NEXT_PUBLIC_APP_URL;
+      const pix = await createMercadoPagoPix({
+        orderId: order.id,
+        amountCents: order.totalCents,
+        description: `Marcos Brito Clicks - Pedido #${order.id.slice(0, 8)}`,
+        payerEmail: session.email,
+        payerName: session.name,
+        notificationUrl: appUrl
+          ? `${appUrl.replace(/\/$/, "")}/api/webhooks/mercadopago`
+          : undefined,
+      });
+
+      await prisma.order.update({
+        where: { id: order.id },
+        data: {
+          externalPayId: pix.externalPayId,
+          pixCopyPaste: pix.qrCode,
+          pixQrCodeBase64: pix.qrCodeBase64,
+        },
+      });
+    }
+
     return NextResponse.json({ orderId: order.id }, { status: 201 });
-  } catch {
+  } catch (err) {
+    console.error("Erro ao criar pedido:", err);
     return NextResponse.json(
       { error: "Erro ao criar pedido." },
       { status: 500 }

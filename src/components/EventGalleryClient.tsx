@@ -11,12 +11,18 @@ type GalleryPhoto = {
 };
 
 export function EventGalleryClient({
+  eventId,
   eventTitle,
   eventSlug,
+  bundleMinQty,
+  bundleDiscountPct,
   photos,
 }: {
+  eventId: string;
   eventTitle: string;
   eventSlug: string;
+  bundleMinQty: number;
+  bundleDiscountPct: number;
   photos: GalleryPhoto[];
 }) {
   const { addItem, removeItem, hasItem, setIsOpen } = useCart();
@@ -38,14 +44,25 @@ export function EventGalleryClient({
         id: photo.id,
         previewUrl: photo.previewUrl,
         priceCents: photo.priceCents,
+        eventId,
         eventTitle,
         eventSlug,
+        bundleMinQty,
+        bundleDiscountPct,
       });
     }
   }
 
   return (
     <>
+      {bundleDiscountPct > 0 && (
+        <div className="bg-orange-50 border border-orange-200 text-orange-800 px-4 py-3 rounded-xl text-sm font-medium">
+          🎁 <strong>Promoção Pacote:</strong> Leve {bundleMinQty} ou mais fotos
+          deste evento e ganhe <strong>{bundleDiscountPct}% de desconto</strong>{" "}
+          automaticamente no carrinho!
+        </div>
+      )}
+
       <div className="bg-white p-4 rounded-2xl border border-zinc-200 flex flex-wrap items-center justify-between gap-4">
         <div className="flex flex-wrap items-center gap-3">
           <button

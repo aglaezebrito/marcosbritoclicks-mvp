@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
-import path from "path";
-import fs from "fs/promises";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
+import { deleteStoredPhoto } from "@/lib/storage";
 
 export async function DELETE(
   _req: Request,
@@ -24,11 +23,7 @@ export async function DELETE(
     return NextResponse.json({ error: "Sem permissão." }, { status: 403 });
   }
 
-  await fs.unlink(path.join(process.cwd(), photo.originalKey)).catch(() => {});
-  await fs
-    .unlink(path.join(process.cwd(), "public", photo.previewUrl))
-    .catch(() => {});
-
+  await deleteStoredPhoto(photo.originalKey, photo.previewUrl);
   await prisma.photo.delete({ where: { id: photoId } });
 
   return NextResponse.json({ ok: true });

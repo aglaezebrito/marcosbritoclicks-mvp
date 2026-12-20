@@ -58,8 +58,11 @@ export default async function EventPublicPage({
         </div>
 
         <EventGalleryClient
+          eventId={event.id}
           eventTitle={event.title}
           eventSlug={event.slug}
+          bundleMinQty={event.bundleMinQty}
+          bundleDiscountPct={event.bundleDiscountPct}
           photos={event.photos}
         />
       </div>

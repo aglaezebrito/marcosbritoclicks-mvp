@@ -6,8 +6,16 @@ import { useCart } from "./CartProvider";
 
 export function CartDrawer() {
   const router = useRouter();
-  const { items, removeItem, clearCart, totalCents, isOpen, setIsOpen } =
-    useCart();
+  const {
+    items,
+    removeItem,
+    clearCart,
+    subtotalCents,
+    discountCents,
+    totalCents,
+    isOpen,
+    setIsOpen,
+  } = useCart();
 
   if (!isOpen) return null;
 
@@ -76,7 +84,24 @@ export function CartDrawer() {
         </div>
 
         {items.length > 0 && (
-          <div className="p-5 border-t border-zinc-200 bg-zinc-50 space-y-3">
+          <div className="p-5 border-t border-zinc-200 bg-zinc-50 space-y-2.5">
+            {discountCents > 0 && (
+              <>
+                <div className="flex justify-between text-xs text-zinc-500">
+                  <span>Subtotal</span>
+                  <span>
+                    R$ {(subtotalCents / 100).toFixed(2).replace(".", ",")}
+                  </span>
+                </div>
+                <div className="flex justify-between text-xs font-semibold text-green-600">
+                  <span>Desconto Pacote</span>
+                  <span>
+                    - R$ {(discountCents / 100).toFixed(2).replace(".", ",")}
+                  </span>
+                </div>
+              </>
+            )}
+
             <div className="flex items-center justify-between text-base font-bold text-zinc-900">
               <span>Total</span>
               <span>R$ {(totalCents / 100).toFixed(2).replace(".", ",")}</span>

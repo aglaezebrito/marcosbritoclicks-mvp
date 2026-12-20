@@ -11,6 +11,8 @@ const createEventSchema = z.object({
   state: z.string().length(2, "Use a sigla do estado (ex: SP)"),
   eventDate: z.string(),
   defaultPriceReais: z.number().min(1),
+  bundleMinQty: z.number().int().min(2).max(50).optional(),
+  bundleDiscountPct: z.number().int().min(0).max(80).optional(),
 });
 
 function generateSlug(title: string) {
@@ -68,6 +70,8 @@ export async function POST(req: Request) {
         state: data.state.toUpperCase(),
         eventDate: new Date(data.eventDate),
         defaultPrice: Math.round(data.defaultPriceReais * 100),
+        bundleMinQty: data.bundleMinQty ?? 3,
+        bundleDiscountPct: data.bundleDiscountPct ?? 0,
         photographerId: session.userId,
       },
     });

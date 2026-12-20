@@ -22,6 +22,8 @@ export function CreateEventForm() {
       state: String(formData.get("state")),
       eventDate: String(formData.get("eventDate")),
       defaultPriceReais: Number(formData.get("defaultPriceReais")),
+      bundleMinQty: Number(formData.get("bundleMinQty") || 3),
+      bundleDiscountPct: Number(formData.get("bundleDiscountPct") || 0),
       description: String(formData.get("description") || ""),
     };
 
@@ -98,6 +100,23 @@ export function CreateEventForm() {
           defaultValue="19.90"
           placeholder="Preço por foto (R$)"
           required
+          className="border border-zinc-300 rounded-lg px-3 py-2"
+        />
+        <input
+          name="bundleMinQty"
+          type="number"
+          min={2}
+          defaultValue={3}
+          placeholder="Qtd. mínima para desconto pacote"
+          className="border border-zinc-300 rounded-lg px-3 py-2"
+        />
+        <input
+          name="bundleDiscountPct"
+          type="number"
+          min={0}
+          max={80}
+          defaultValue={0}
+          placeholder="Desconto pacote (%) — 0 = sem desconto"
           className="border border-zinc-300 rounded-lg px-3 py-2"
         />
       </div>

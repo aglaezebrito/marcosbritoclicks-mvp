@@ -1,8 +1,7 @@
 import { NextResponse } from "next/server";
-import path from "path";
-import fs from "fs/promises";
 import { prisma } from "@/lib/prisma";
 import { getSession } from "@/lib/auth";
+import { getOriginalDownload } from "@/lib/storage";
 
 export const runtime = "nodejs";
 
@@ -45,9 +44,12 @@ export async function GET(
   }
 
   try {
-    const filePath = path.join(process.cwd(), photo.originalKey);
-    const fileBuffer = await fs.readFile(filePath);
-    const ext = path.extname(photo.originalKey).replace(".", "").toLowerCase() || "jpg";
+    const filename = `marcosbritoclicks-${photo.id.slice(0, 8)}.jpg`;
+    const result = await getOriginalDownload(photo.originalKey, filename);
+
+    if (result.type === "redirect") {
+      return NextResponse.redirect(result.url);
+    }
 
     const mimeMap: Record<string, string> = {
       jpg: "image/jpeg",
@@ -56,17 +58,17 @@ export async function GET(
       webp: "image/webp",
     };
 
-    return new NextResponse(new Uint8Array(fileBuffer), {
+    return new NextResponse(new Uint8Array(result.buffer), {
       status: 200,
       headers: {
-        "Content-Type": mimeMap[ext] || "image/jpeg",
-        "Content-Disposition": `attachment; filename="marcosbritoclicks-${photo.id.slice(0, 8)}.${ext}"`,
+        "Content-Type": mimeMap[result.ext] || "image/jpeg",
+        "Content-Disposition": `attachment; filename="marcosbritoclicks-${photo.id.slice(0, 8)}.${result.ext}"`,
         "Cache-Control": "no-store",
       },
     });
   } catch {
     return NextResponse.json(
-      { error: "Arquivo original não encontrado no servidor." },
+      { error: "Arquivo original não encontrado no armazenamento." },
       { status: 404 }
     );
   }

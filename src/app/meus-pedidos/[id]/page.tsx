@@ -3,6 +3,7 @@ import { notFound, redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
 import { ConfirmSandboxButton } from "@/components/ConfirmSandboxButton";
+import { CheckPaymentButton } from "@/components/CheckPaymentButton";
 
 export default async function OrderDetailPage({
   params,
@@ -31,6 +32,8 @@ export default async function OrderDetailPage({
   if (order.customerId !== session.userId && session.role !== "ADMIN") {
     redirect("/meus-pedidos");
   }
+
+  const isRealPix = Boolean(order.pixCopyPaste);
 
   return (
     <main className="min-h-screen bg-zinc-50 py-10 px-4">
@@ -68,11 +71,43 @@ export default async function OrderDetailPage({
               <strong className="text-zinc-900">
                 R$ {(order.totalCents / 100).toFixed(2).replace(".", ",")}
               </strong>
+              {order.discountCents > 0 && (
+                <span className="text-green-600 ml-2">
+                  (economia de R${" "}
+                  {(order.discountCents / 100).toFixed(2).replace(".", ",")})
+                </span>
+              )}
             </p>
-            <div className="bg-zinc-100 p-4 rounded-xl text-xs font-mono text-zinc-600 break-all">
-              00020126580014BR.GOV.BCB.PIX0136marcosbritoclicks-sandbox-{order.id.slice(0, 12)}5204000053039865802BR
-            </div>
-            <ConfirmSandboxButton orderId={order.id} />
+
+            {isRealPix ? (
+              <div className="space-y-4">
+                {order.pixQrCodeBase64 && (
+                  <div className="flex justify-center">
+                    <img
+                      src={`data:image/png;base64,${order.pixQrCodeBase64}`}
+                      alt="QR Code Pix"
+                      className="w-52 h-52 border border-zinc-200 rounded-xl p-2 bg-white"
+                    />
+                  </div>
+                )}
+                <div className="space-y-1">
+                  <p className="text-xs font-semibold text-zinc-500">
+                    Pix Copia e Cola:
+                  </p>
+                  <div className="bg-zinc-100 p-3 rounded-xl text-xs font-mono text-zinc-700 break-all select-all">
+                    {order.pixCopyPaste}
+                  </div>
+                </div>
+                <CheckPaymentButton orderId={order.id} />
+              </div>
+            ) : (
+              <>
+                <div className="bg-zinc-100 p-4 rounded-xl text-xs font-mono text-zinc-600 break-all">
+                  00020126580014BR.GOV.BCB.PIX0136marcosbritoclicks-sandbox-{order.id.slice(0, 12)}5204000053039865802BR
+                </div>
+                <ConfirmSandboxButton orderId={order.id} />
+              </>
+            )}
           </div>
         ) : (
           <div className="bg-green-50 border border-green-200 text-green-800 p-4 rounded-2xl text-sm font-medium">

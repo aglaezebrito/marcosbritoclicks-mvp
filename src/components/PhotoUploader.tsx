@@ -14,9 +14,11 @@ type PhotoItem = {
 
 export function PhotoUploader({
   eventId,
+  coverUrl,
   initialPhotos,
 }: {
   eventId: string;
+  coverUrl: string | null;
   initialPhotos: PhotoItem[];
 }) {
   const router = useRouter();
@@ -89,10 +91,9 @@ export function PhotoUploader({
       for (let i = 0; i < target.length; i++) {
         const p = target[i];
         setProgress(
-          `IA analisando foto original em quadrantes (${i + 1} de ${target.length})...`
+          `IA analisando foto em quadrantes (${i + 1} de ${target.length})...`
         );
-        // Usa a foto original limpa (sem marca d'água) para máxima precisão
-        const descriptors = await extractAllFaceDescriptors(`/api/download/${p.id}`);
+        const descriptors = await extractAllFaceDescriptors(p.previewUrl);
         await fetch(`/api/photos/${p.id}/faces`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -106,6 +107,15 @@ export function PhotoUploader({
     setIndexing(false);
     setProgress("");
     router.refresh();
+  }
+
+  async function handleSetCover(previewUrl: string) {
+    const res = await fetch(`/api/events/${eventId}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ coverUrl: previewUrl }),
+    });
+    if (res.ok) router.refresh();
   }
 
   async function handleDelete(photoId: string) {
@@ -187,44 +197,55 @@ export function PhotoUploader({
           </p>
         ) : (
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-            {initialPhotos.map((photo) => (
-              <div
-                key={photo.id}
-                className="bg-white rounded-xl border border-zinc-200 overflow-hidden flex flex-col"
-              >
-                <div className="aspect-[4/3] bg-zinc-100 overflow-hidden relative">
-                  <img
-                    src={photo.previewUrl}
-                    alt="Prévia com marca d'água"
-                    onContextMenu={(e) => e.preventDefault()}
-                    className="w-full h-full object-cover select-none"
-                  />
-                  <span
-                    className={`absolute top-2 right-2 text-[10px] font-bold px-2 py-0.5 rounded-full ${
-                      photo.facesIndexed
-                        ? "bg-green-600 text-white"
-                        : "bg-zinc-800/80 text-zinc-200"
-                    }`}
-                  >
-                    {photo.facesIndexed
-                      ? `IA: ${photo._count.faceEmbeddings} rosto(s)`
-                      : "IA pendente"}
-                  </span>
+            {initialPhotos.map((photo) => {
+              const isCover = coverUrl === photo.previewUrl;
+              return (
+                <div
+                  key={photo.id}
+                  className="bg-white rounded-xl border border-zinc-200 overflow-hidden flex flex-col"
+                >
+                  <div className="aspect-[4/3] bg-zinc-100 overflow-hidden relative">
+                    <img
+                      src={photo.previewUrl}
+                      alt="Prévia com marca d'água"
+                      onContextMenu={(e) => e.preventDefault()}
+                      className="w-full h-full object-cover select-none"
+                    />
+                    <span
+                      className={`absolute top-2 right-2 text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                        photo.facesIndexed
+                          ? "bg-green-600 text-white"
+                          : "bg-zinc-800/80 text-zinc-200"
+                      }`}
+                    >
+                      {photo.facesIndexed
+                        ? `IA: ${photo._count.faceEmbeddings} rosto(s)`
+                        : "IA pendente"}
+                    </span>
+                  </div>
+                  <div className="p-2.5 flex items-center justify-between text-xs gap-1">
+                    <button
+                      type="button"
+                      onClick={() => handleSetCover(photo.previewUrl)}
+                      className={`font-semibold ${
+                        isCover
+                          ? "text-orange-600"
+                          : "text-zinc-500 hover:text-zinc-900"
+                      }`}
+                    >
+                      {isCover ? "★ Capa" : "☆ Usar capa"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => handleDelete(photo.id)}
+                      className="text-red-600 hover:underline"
+                    >
+                      Excluir
+                    </button>
+                  </div>
                 </div>
-                <div className="p-2.5 flex items-center justify-between text-xs">
-                  <span className="font-semibold text-zinc-700">
-                    R$ {(photo.priceCents / 100).toFixed(2).replace(".", ",")}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => handleDelete(photo.id)}
-                    className="text-red-600 hover:underline"
-                  >
-                    Excluir
-                  </button>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </section>

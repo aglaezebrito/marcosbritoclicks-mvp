@@ -8,7 +8,14 @@ import type { SessionPayload } from "@/lib/auth";
 
 export function CheckoutClient({ user }: { user: SessionPayload | null }) {
   const router = useRouter();
-  const { items, totalCents, clearCart, removeItem } = useCart();
+  const {
+    items,
+    subtotalCents,
+    discountCents,
+    totalCents,
+    clearCart,
+    removeItem,
+  } = useCart();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -79,12 +86,20 @@ export function CheckoutClient({ user }: { user: SessionPayload | null }) {
         ))}
       </div>
 
-      <div className="bg-white p-6 rounded-2xl border border-zinc-200 h-fit space-y-4">
+      <div className="bg-white p-6 rounded-2xl border border-zinc-200 h-fit space-y-3">
         <h2 className="text-lg font-bold text-zinc-900">Resumo do Pedido</h2>
         <div className="flex justify-between text-sm text-zinc-600">
-          <span>Quantidade</span>
-          <span>{items.length} foto(s)</span>
+          <span>Subtotal ({items.length} foto(s))</span>
+          <span>R$ {(subtotalCents / 100).toFixed(2).replace(".", ",")}</span>
         </div>
+
+        {discountCents > 0 && (
+          <div className="flex justify-between text-sm font-semibold text-green-600">
+            <span>Desconto Pacote</span>
+            <span>- R$ {(discountCents / 100).toFixed(2).replace(".", ",")}</span>
+          </div>
+        )}
+
         <div className="flex justify-between text-lg font-extrabold text-zinc-900 pt-3 border-t border-zinc-100">
           <span>Total</span>
           <span>R$ {(totalCents / 100).toFixed(2).replace(".", ",")}</span>
@@ -121,7 +136,7 @@ export function CheckoutClient({ user }: { user: SessionPayload | null }) {
             onClick={handleCreateOrder}
             className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 rounded-xl transition"
           >
-            {loading ? "Gerando pedido..." : "Gerar Pagamento Pix"}
+            {loading ? "Gerando Pix..." : "Gerar Pagamento Pix"}
           </button>
         )}
       </div>

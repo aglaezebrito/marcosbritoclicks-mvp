@@ -1,27 +1,13 @@
 import sharp from "sharp";
-import path from "path";
-import fs from "fs/promises";
+import { saveOriginalAndPreview } from "./storage";
 
 export async function processAndSavePhoto(
   buffer: Buffer,
   eventId: string,
   photoId: string,
-  ext: string
+  ext: string,
+  mimeType = "image/jpeg"
 ) {
-  const originalsDir = path.join(process.cwd(), "storage", "originals", eventId);
-  const previewsDir = path.join(process.cwd(), "public", "uploads", "previews", eventId);
-
-  await fs.mkdir(originalsDir, { recursive: true });
-  await fs.mkdir(previewsDir, { recursive: true });
-
-  const safeExt = ext.replace(/[^a-z0-9]/gi, "").toLowerCase() || "jpg";
-  const originalKey = path.join("storage", "originals", eventId, `${photoId}.${safeExt}`);
-  const previewRel = `/uploads/previews/${eventId}/${photoId}.jpg`;
-
-  // Salva o arquivo original intacto em pasta privada
-  await fs.writeFile(path.join(process.cwd(), originalKey), buffer);
-
-  // Redimensiona e corrige orientação EXIF antes de aplicar marca d'água
   const { data: resizedBuffer, info } = await sharp(buffer)
     .rotate()
     .resize({ width: 1200, withoutEnlargement: true })
@@ -53,14 +39,23 @@ export async function processAndSavePhoto(
     </svg>
   `;
 
-  await sharp(resizedBuffer)
+  const previewBuffer = await sharp(resizedBuffer)
     .composite([{ input: Buffer.from(svgWatermark), top: 0, left: 0 }])
     .jpeg({ quality: 82 })
-    .toFile(path.join(process.cwd(), "public", previewRel));
+    .toBuffer();
+
+  const saved = await saveOriginalAndPreview({
+    originalBuffer: buffer,
+    previewBuffer,
+    eventId,
+    photoId,
+    ext,
+    originalMime: mimeType,
+  });
 
   return {
-    originalKey,
-    previewUrl: previewRel,
+    originalKey: saved.originalKey,
+    previewUrl: saved.previewUrl,
     width: w,
     height: h,
   };

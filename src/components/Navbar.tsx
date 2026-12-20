@@ -1,11 +1,19 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCart } from "./CartProvider";
 import type { SessionPayload } from "@/lib/auth";
 
 export function Navbar({ user }: { user: SessionPayload | null }) {
+  const router = useRouter();
   const { items, setIsOpen } = useCart();
+
+  async function handleLogout() {
+    await fetch("/api/auth/logout", { method: "POST" });
+    router.push("/");
+    router.refresh();
+  }
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-zinc-200">
@@ -40,6 +48,13 @@ export function Navbar({ user }: { user: SessionPayload | null }) {
                   Painel
                 </Link>
               )}
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="text-xs text-zinc-500 hover:text-red-600 underline"
+              >
+                Sair
+              </button>
             </>
           ) : (
             <>

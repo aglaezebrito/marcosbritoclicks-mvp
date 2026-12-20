@@ -1,13 +1,17 @@
 "use client";
 
 import { createContext, useContext, useEffect, useState } from "react";
+import { calculateCartPricing } from "@/lib/pricing";
 
 export type CartItem = {
   id: string;
   previewUrl: string;
   priceCents: number;
+  eventId: string;
   eventTitle: string;
   eventSlug: string;
+  bundleMinQty: number;
+  bundleDiscountPct: number;
 };
 
 type CartContextType = {
@@ -16,6 +20,8 @@ type CartContextType = {
   removeItem: (id: string) => void;
   clearCart: () => void;
   hasItem: (id: string) => boolean;
+  subtotalCents: number;
+  discountCents: number;
   totalCents: number;
   isOpen: boolean;
   setIsOpen: (open: boolean) => void;
@@ -63,7 +69,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     return items.some((i) => i.id === id);
   }
 
-  const totalCents = items.reduce((sum, item) => sum + item.priceCents, 0);
+  const { subtotalCents, discountCents, totalCents } = calculateCartPricing(items);
 
   return (
     <CartContext.Provider
@@ -73,6 +79,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         removeItem,
         clearCart,
         hasItem,
+        subtotalCents,
+        discountCents,
         totalCents,
         isOpen,
         setIsOpen,
