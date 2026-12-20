@@ -26,17 +26,20 @@ export function Navbar({ user }: { user: SessionPayload | null }) {
 
           {user ? (
             <>
+              <Link
+                href="/meus-pedidos"
+                className="text-zinc-700 hover:text-orange-600"
+              >
+                Meus Pedidos
+              </Link>
               {(user.role === "PHOTOGRAPHER" || user.role === "ADMIN") && (
                 <Link
                   href="/dashboard"
                   className="text-zinc-700 hover:text-orange-600 font-semibold"
                 >
-                  Painel do Fotógrafo
+                  Painel
                 </Link>
               )}
-              <span className="text-xs text-zinc-500 hidden md:inline">
-                {user.name.split(" ")[0]}
-              </span>
             </>
           ) : (
             <>

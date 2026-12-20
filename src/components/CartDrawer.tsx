@@ -1,13 +1,20 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useCart } from "./CartProvider";
 
 export function CartDrawer() {
+  const router = useRouter();
   const { items, removeItem, clearCart, totalCents, isOpen, setIsOpen } =
     useCart();
 
   if (!isOpen) return null;
+
+  function handleCheckout() {
+    setIsOpen(false);
+    router.push("/checkout");
+  }
 
   return (
     <div className="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-xs">
@@ -77,14 +84,10 @@ export function CartDrawer() {
 
             <button
               type="button"
-              onClick={() =>
-                alert(
-                  "O checkout com Pix e download automático sem marca d'água será ativado no Módulo 4!"
-                )
-              }
+              onClick={handleCheckout}
               className="w-full bg-orange-500 hover:bg-orange-600 text-white font-semibold py-3 rounded-xl transition"
             >
-              Finalizar Compra (Módulo 4)
+              Finalizar Compra
             </button>
 
             <button
