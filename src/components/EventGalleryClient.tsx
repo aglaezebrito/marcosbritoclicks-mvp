@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useCart } from "./CartProvider";
+import { SelfieSearchModal } from "./SelfieSearchModal";
 
 type GalleryPhoto = {
   id: string;
@@ -20,6 +21,14 @@ export function EventGalleryClient({
 }) {
   const { addItem, removeItem, hasItem, setIsOpen } = useCart();
   const [selectedPhoto, setSelectedPhoto] = useState<GalleryPhoto | null>(null);
+  const [showSelfieModal, setShowSelfieModal] = useState(false);
+  const [matchedIds, setMatchedIds] = useState<string[] | null>(null);
+
+  const visiblePhotos = matchedIds
+    ? matchedIds
+        .map((id) => photos.find((p) => p.id === id))
+        .filter((p): p is GalleryPhoto => Boolean(p))
+    : photos;
 
   function toggleCart(photo: GalleryPhoto) {
     if (hasItem(photo.id)) {
@@ -38,22 +47,25 @@ export function EventGalleryClient({
   return (
     <>
       <div className="bg-white p-4 rounded-2xl border border-zinc-200 flex flex-wrap items-center justify-between gap-4">
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <button
             type="button"
-            onClick={() =>
-              alert(
-                "A busca por reconhecimento facial (Selfie com IA) será integrada no Módulo 5!"
-              )
-            }
+            onClick={() => setShowSelfieModal(true)}
             className="bg-zinc-900 hover:bg-zinc-800 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition flex items-center gap-2"
           >
             <span>🤳</span>
             <span>Buscar minhas fotos por Selfie (IA)</span>
           </button>
-          <span className="text-xs text-zinc-500 hidden sm:inline">
-            Clique na foto para ampliar ou adicione direto ao carrinho
-          </span>
+
+          {matchedIds && (
+            <button
+              type="button"
+              onClick={() => setMatchedIds(null)}
+              className="text-sm font-semibold text-orange-600 bg-orange-50 px-3 py-2 rounded-xl hover:bg-orange-100"
+            >
+              ✕ Limpar filtro IA ({visiblePhotos.length} encontrada(s))
+            </button>
+          )}
         </div>
 
         <button
@@ -65,13 +77,20 @@ export function EventGalleryClient({
         </button>
       </div>
 
-      {photos.length === 0 ? (
+      {matchedIds && (
+        <div className="bg-green-50 border border-green-200 text-green-800 px-4 py-3 rounded-xl text-sm font-medium">
+          ✨ Reconhecimento facial encontrou <strong>{visiblePhotos.length}</strong>{" "}
+          foto(s) compatível(is) com o seu rosto!
+        </div>
+      )}
+
+      {visiblePhotos.length === 0 ? (
         <div className="bg-white rounded-2xl border border-zinc-200 p-12 text-center text-zinc-500">
           O fotógrafo ainda não publicou fotos neste evento. Volte em breve!
         </div>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-          {photos.map((photo) => {
+          {visiblePhotos.map((photo) => {
             const inCart = hasItem(photo.id);
             return (
               <div
@@ -114,6 +133,17 @@ export function EventGalleryClient({
             );
           })}
         </div>
+      )}
+
+      {showSelfieModal && (
+        <SelfieSearchModal
+          eventSlug={eventSlug}
+          onClose={() => setShowSelfieModal(false)}
+          onMatchesFound={(ids) => {
+            setMatchedIds(ids);
+            setShowSelfieModal(false);
+          }}
+        />
       )}
 
       {selectedPhoto && (

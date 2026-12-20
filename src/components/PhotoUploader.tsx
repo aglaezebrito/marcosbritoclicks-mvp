@@ -2,11 +2,14 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { extractAllFaceDescriptors } from "@/lib/faceClient";
 
 type PhotoItem = {
   id: string;
   previewUrl: string;
   priceCents: number;
+  facesIndexed: boolean;
+  _count: { faceEmbeddings: number };
 };
 
 export function PhotoUploader({
@@ -18,6 +21,7 @@ export function PhotoUploader({
 }) {
   const router = useRouter();
   const [uploading, setUploading] = useState(false);
+  const [indexing, setIndexing] = useState(false);
   const [progress, setProgress] = useState("");
   const [error, setError] = useState("");
 
@@ -30,9 +34,13 @@ export function PhotoUploader({
 
     const fileList = Array.from(files);
     for (let i = 0; i < fileList.length; i++) {
-      setProgress(`Enviando e aplicando marca d'água: ${i + 1} de ${fileList.length}...`);
+      const file = fileList[i];
+      setProgress(
+        `Enviando e aplicando marca d'água: ${i + 1} de ${fileList.length}...`
+      );
+
       const formData = new FormData();
-      formData.append("file", fileList[i]);
+      formData.append("file", file);
 
       const res = await fetch(`/api/events/${eventId}/photos`, {
         method: "POST",
@@ -41,12 +49,57 @@ export function PhotoUploader({
 
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
-        setError(data.error || `Erro na foto ${fileList[i].name}`);
+        setError(data.error || `Erro na foto ${file.name}`);
+        continue;
+      }
+
+      const { photo } = await res.json();
+
+      // Indexa rostos pela foto limpa original no navegador
+      try {
+        setProgress(
+          `Mapeando rostos com IA (${i + 1} de ${fileList.length})...`
+        );
+        const descriptors = await extractAllFaceDescriptors(file);
+        await fetch(`/api/photos/${photo.id}/faces`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ descriptors }),
+        });
+      } catch {
+        // Upload já foi salvo mesmo se IA falhar
       }
     }
 
     e.target.value = "";
     setUploading(false);
+    setProgress("");
+    router.refresh();
+  }
+
+  async function handleIndexPending() {
+    const pending = initialPhotos.filter((p) => !p.facesIndexed);
+    if (pending.length === 0) return;
+
+    setIndexing(true);
+    setError("");
+
+    try {
+      for (let i = 0; i < pending.length; i++) {
+        const p = pending[i];
+        setProgress(`IA escaneando foto ${i + 1} de ${pending.length}...`);
+        const descriptors = await extractAllFaceDescriptors(p.previewUrl);
+        await fetch(`/api/photos/${p.id}/faces`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ descriptors }),
+        });
+      }
+    } catch {
+      setError("Não foi possível concluir a indexação de algumas fotos.");
+    }
+
+    setIndexing(false);
     setProgress("");
     router.refresh();
   }
@@ -58,6 +111,8 @@ export function PhotoUploader({
     }
   }
 
+  const pendingCount = initialPhotos.filter((p) => !p.facesIndexed).length;
+
   return (
     <div className="space-y-8">
       <div className="bg-white p-6 rounded-2xl border-2 border-dashed border-orange-300 text-center space-y-3">
@@ -65,21 +120,36 @@ export function PhotoUploader({
           Enviar Fotos para este Evento
         </h2>
         <p className="text-sm text-zinc-500">
-          Selecione uma ou várias fotos (JPG, PNG, WEBP). A marca d&apos;água será
-          aplicada automaticamente.
+          A marca d&apos;água e o reconhecimento facial por IA são aplicados
+          automaticamente no envio.
         </p>
 
-        <label className="inline-block cursor-pointer bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded-xl transition">
-          {uploading ? "Processando..." : "Selecionar Fotos"}
-          <input
-            type="file"
-            multiple
-            accept="image/jpeg,image/png,image/webp"
-            disabled={uploading}
-            onChange={handleFilesChange}
-            className="hidden"
-          />
-        </label>
+        <div className="flex flex-wrap items-center justify-center gap-3">
+          <label className="inline-block cursor-pointer bg-orange-500 hover:bg-orange-600 text-white font-semibold px-6 py-3 rounded-xl transition">
+            {uploading ? "Processando..." : "Selecionar Fotos"}
+            <input
+              type="file"
+              multiple
+              accept="image/jpeg,image/png,image/webp"
+              disabled={uploading || indexing}
+              onChange={handleFilesChange}
+              className="hidden"
+            />
+          </label>
+
+          {pendingCount > 0 && (
+            <button
+              type="button"
+              disabled={indexing || uploading}
+              onClick={handleIndexPending}
+              className="bg-zinc-900 hover:bg-zinc-800 text-white font-semibold px-5 py-3 rounded-xl transition"
+            >
+              {indexing
+                ? "Indexando..."
+                : `🤖 Indexar Rostos com IA (${pendingCount})`}
+            </button>
+          )}
+        </div>
 
         {progress && (
           <p className="text-sm font-medium text-orange-600">{progress}</p>
@@ -105,13 +175,24 @@ export function PhotoUploader({
                 key={photo.id}
                 className="bg-white rounded-xl border border-zinc-200 overflow-hidden flex flex-col"
               >
-                <div className="aspect-[4/3] bg-zinc-100 overflow-hidden">
+                <div className="aspect-[4/3] bg-zinc-100 overflow-hidden relative">
                   <img
                     src={photo.previewUrl}
                     alt="Prévia com marca d'água"
                     onContextMenu={(e) => e.preventDefault()}
                     className="w-full h-full object-cover select-none"
                   />
+                  <span
+                    className={`absolute top-2 right-2 text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                      photo.facesIndexed
+                        ? "bg-green-600 text-white"
+                        : "bg-zinc-800/80 text-zinc-200"
+                    }`}
+                  >
+                    {photo.facesIndexed
+                      ? `IA: ${photo._count.faceEmbeddings} rosto(s)`
+                      : "IA pendente"}
+                  </span>
                 </div>
                 <div className="p-2.5 flex items-center justify-between text-xs">
                   <span className="font-semibold text-zinc-700">

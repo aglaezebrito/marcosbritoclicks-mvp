@@ -19,7 +19,13 @@ export default async function ManageEventPhotosPage({
     include: {
       photos: {
         orderBy: { createdAt: "desc" },
-        select: { id: true, previewUrl: true, priceCents: true },
+        select: {
+          id: true,
+          previewUrl: true,
+          priceCents: true,
+          facesIndexed: true,
+          _count: { select: { faceEmbeddings: true } },
+        },
       },
     },
   });

@@ -51,8 +51,9 @@ model Event {
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 
-  photographer User    @relation(fields: [photographerId], references: [id])
-  photos       Photo[]
+  photographer   User            @relation(fields: [photographerId], references: [id])
+  photos         Photo[]
+  faceEmbeddings FaceEmbedding[]
 }
 
 model Photo {
@@ -65,11 +66,27 @@ model Photo {
   width          Int?
   height         Int?
   bibNumbers     String[]
+  facesIndexed   Boolean  @default(false)
   createdAt      DateTime @default(now())
 
-  event        Event       @relation(fields: [eventId], references: [id], onDelete: Cascade)
-  photographer User        @relation(fields: [photographerId], references: [id])
-  orderItems   OrderItem[]
+  event          Event           @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  photographer   User            @relation(fields: [photographerId], references: [id])
+  orderItems     OrderItem[]
+  faceEmbeddings FaceEmbedding[]
+}
+
+model FaceEmbedding {
+  id         String   @id @default(uuid())
+  photoId    String
+  eventId    String
+  descriptor Float[]
+  createdAt  DateTime @default(now())
+
+  photo Photo @relation(fields: [photoId], references: [id], onDelete: Cascade)
+  event Event @relation(fields: [eventId], references: [id], onDelete: Cascade)
+
+  @@index([eventId])
+  @@index([photoId])
 }
 
 model Order {
