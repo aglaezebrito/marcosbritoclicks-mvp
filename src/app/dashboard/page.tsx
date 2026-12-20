@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/auth";
 import { prisma } from "@/lib/prisma";
@@ -63,9 +64,12 @@ export default async function DashboardPage() {
                       {ev._count.photos} fotos • R${" "}
                       {(ev.defaultPrice / 100).toFixed(2).replace(".", ",")}
                     </span>
-                    <span className="text-orange-600 font-medium">
-                      Slug: {ev.slug}
-                    </span>
+                    <Link
+                      href={`/dashboard/events/${ev.id}`}
+                      className="bg-orange-50 text-orange-600 hover:bg-orange-100 font-semibold px-3 py-1.5 rounded-lg transition"
+                    >
+                      Gerenciar Fotos →
+                    </Link>
                   </div>
                 </div>
               ))}
