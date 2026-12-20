@@ -48,12 +48,13 @@ export function CreateEventForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-[#121216] p-6 rounded-2xl border border-[#D4AF37]/25 space-y-4"
+      className="bg-[#0B0B0D] p-7 rounded-sm border border-[#C9973E]/35 space-y-5"
     >
-      <h2 className="text-lg font-bold text-[#E6C97A]">Novo Evento</h2>
+      <h2 className="heading-cinzel text-sm text-[#F7DC88]">Novo Evento</h2>
+      <div className="divider-gold" />
 
       {error && (
-        <p className="text-sm text-red-300 bg-red-500/10 border border-red-500/30 p-3 rounded-lg">
+        <p className="text-xs text-[#F7DC88] bg-[#7A5618]/20 border border-[#C9973E]/40 p-3 rounded-sm">
           {error}
         </p>
       )}
@@ -63,12 +64,12 @@ export function CreateEventForm() {
           name="title"
           placeholder="Nome do evento (ex: Maratona SP 2026)"
           required
-          className="bg-[#18181D] border border-zinc-700 text-zinc-100 placeholder:text-zinc-500 rounded-lg px-3 py-2 focus:outline-none focus:border-[#D4AF37]"
+          className="bg-[#050505] border border-[#C9973E]/40 text-[#EAEAEA] placeholder:text-[#EAEAEA]/35 rounded-sm px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#F7DC88]"
         />
         <select
           name="category"
           required
-          className="bg-[#18181D] border border-zinc-700 text-zinc-100 rounded-lg px-3 py-2 focus:outline-none focus:border-[#D4AF37]"
+          className="bg-[#050505] border border-[#C9973E]/40 text-[#EAEAEA] rounded-sm px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#F7DC88]"
         >
           <option value="Corrida">Corrida de Rua</option>
           <option value="Ciclismo">Ciclismo</option>
@@ -80,20 +81,20 @@ export function CreateEventForm() {
           name="city"
           placeholder="Cidade (ex: São Paulo)"
           required
-          className="bg-[#18181D] border border-zinc-700 text-zinc-100 placeholder:text-zinc-500 rounded-lg px-3 py-2 focus:outline-none focus:border-[#D4AF37]"
+          className="bg-[#050505] border border-[#C9973E]/40 text-[#EAEAEA] placeholder:text-[#EAEAEA]/35 rounded-sm px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#F7DC88]"
         />
         <input
           name="state"
           placeholder="UF (ex: SP)"
           maxLength={2}
           required
-          className="bg-[#18181D] border border-zinc-700 text-zinc-100 placeholder:text-zinc-500 rounded-lg px-3 py-2 uppercase focus:outline-none focus:border-[#D4AF37]"
+          className="bg-[#050505] border border-[#C9973E]/40 text-[#EAEAEA] placeholder:text-[#EAEAEA]/35 rounded-sm px-3.5 py-2.5 text-sm uppercase focus:outline-none focus:border-[#F7DC88]"
         />
         <input
           name="eventDate"
           type="date"
           required
-          className="bg-[#18181D] border border-zinc-700 text-zinc-100 rounded-lg px-3 py-2 focus:outline-none focus:border-[#D4AF37]"
+          className="bg-[#050505] border border-[#C9973E]/40 text-[#EAEAEA] rounded-sm px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#F7DC88]"
         />
         <input
           name="defaultPriceReais"
@@ -102,15 +103,15 @@ export function CreateEventForm() {
           defaultValue="19.90"
           placeholder="Preço por foto (R$)"
           required
-          className="bg-[#18181D] border border-zinc-700 text-zinc-100 rounded-lg px-3 py-2 focus:outline-none focus:border-[#D4AF37]"
+          className="bg-[#050505] border border-[#C9973E]/40 text-[#EAEAEA] rounded-sm px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#F7DC88]"
         />
         <input
           name="bundleMinQty"
           type="number"
           min={2}
           defaultValue={3}
-          placeholder="Qtd. mínima para desconto pacote"
-          className="bg-[#18181D] border border-zinc-700 text-zinc-100 rounded-lg px-3 py-2 focus:outline-none focus:border-[#D4AF37]"
+          placeholder="Qtd. mínima para pacote"
+          className="bg-[#050505] border border-[#C9973E]/40 text-[#EAEAEA] rounded-sm px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#F7DC88]"
         />
         <input
           name="bundleDiscountPct"
@@ -119,7 +120,7 @@ export function CreateEventForm() {
           max={80}
           defaultValue={0}
           placeholder="Desconto pacote (%) — 0 = sem desconto"
-          className="bg-[#18181D] border border-zinc-700 text-zinc-100 rounded-lg px-3 py-2 focus:outline-none focus:border-[#D4AF37]"
+          className="bg-[#050505] border border-[#C9973E]/40 text-[#EAEAEA] rounded-sm px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#F7DC88]"
         />
       </div>
 
@@ -127,13 +128,13 @@ export function CreateEventForm() {
         name="description"
         placeholder="Descrição opcional do evento..."
         rows={2}
-        className="w-full bg-[#18181D] border border-zinc-700 text-zinc-100 placeholder:text-zinc-500 rounded-lg px-3 py-2 focus:outline-none focus:border-[#D4AF37]"
+        className="w-full bg-[#050505] border border-[#C9973E]/40 text-[#EAEAEA] placeholder:text-[#EAEAEA]/35 rounded-sm px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#F7DC88]"
       />
 
       <button
         type="submit"
         disabled={loading}
-        className="bg-gradient-to-r from-[#C59B38] via-[#DFBD69] to-[#B88B28] hover:brightness-110 text-zinc-950 font-bold px-6 py-2.5 rounded-lg transition cursor-pointer"
+        className="btn-gold-minimal px-8 py-3 rounded-sm text-xs"
       >
         {loading ? "Salvando..." : "Criar Evento"}
       </button>

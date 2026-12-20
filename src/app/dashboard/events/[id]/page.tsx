@@ -37,37 +37,36 @@ export default async function ManageEventPhotosPage({
   }
 
   return (
-    <main className="min-h-screen bg-[#09090B] py-10 px-4">
-      <div className="max-w-6xl mx-auto space-y-6">
-        <div className="flex items-center justify-between flex-wrap gap-3">
-          <div>
+    <main className="min-h-screen bg-[#050505] py-14 px-4">
+      <div className="max-w-6xl mx-auto space-y-8">
+        <div className="flex items-center justify-between flex-wrap gap-4">
+          <div className="space-y-2">
             <Link
               href="/dashboard"
-              className="text-sm text-[#E6C97A] hover:underline font-medium"
+              className="text-[11px] uppercase tracking-[0.18em] text-[#C9973E] hover:text-[#F7DC88]"
             >
-              ← Voltar ao Painel
+              &larr; Painel
             </Link>
-            <h1
-              style={{ fontFamily: "var(--font-cormorant), serif" }}
-              className="text-3xl font-semibold text-zinc-100 mt-1"
-            >
+            <h1 className="heading-cinzel text-gold-metallic text-2xl sm:text-3xl font-semibold">
               {event.title}
             </h1>
-            <p className="text-sm text-zinc-400">
-              {event.city}/{event.state} •{" "}
-              {new Date(event.eventDate).toLocaleDateString("pt-BR")} • R${" "}
+            <p className="text-xs tracking-[0.14em] text-[#EAEAEA]/60 uppercase">
+              {event.city}/{event.state} &bull;{" "}
+              {new Date(event.eventDate).toLocaleDateString("pt-BR")} &bull; R${" "}
               {(event.defaultPrice / 100).toFixed(2).replace(".", ",")}
               {event.bundleDiscountPct > 0 &&
-                ` • Pacote ${event.bundleMinQty}+ fotos: -${event.bundleDiscountPct}%`}
+                ` • Pacote ${event.bundleMinQty}+: -${event.bundleDiscountPct}%`}
             </p>
           </div>
           <Link
             href={`/eventos/${event.slug}`}
-            className="text-sm font-semibold text-[#E6C97A] bg-[#D4AF37]/15 border border-[#D4AF37]/30 px-4 py-2 rounded-xl hover:bg-[#D4AF37]/25"
+            className="btn-gold-minimal text-[10px] px-5 py-2.5 rounded-sm"
           >
-            Ver página pública →
+            Página Pública &rarr;
           </Link>
         </div>
+
+        <div className="divider-gold" />
 
         <EventSettingsForm
           event={{

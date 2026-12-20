@@ -5,14 +5,14 @@ export default async function CheckoutPage() {
   const session = await getSession();
 
   return (
-    <main className="min-h-screen bg-[#09090B] py-10 px-4">
-      <div className="max-w-5xl mx-auto space-y-6">
-        <h1
-          style={{ fontFamily: "var(--font-cormorant), serif" }}
-          className="text-3xl font-semibold text-zinc-100"
-        >
-          Finalizar Compra
-        </h1>
+    <main className="min-h-screen bg-[#050505] py-14 px-4">
+      <div className="max-w-5xl mx-auto space-y-8">
+        <div className="space-y-4">
+          <h1 className="heading-cinzel text-gold-metallic text-2xl sm:text-3xl font-semibold">
+            Finalizar Pedido
+          </h1>
+          <div className="divider-gold" />
+        </div>
         <CheckoutClient user={session} />
       </div>
     </main>

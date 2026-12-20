@@ -38,47 +38,45 @@ export default async function HomePage({
   });
 
   return (
-    <main className="min-h-screen bg-[#09090B]">
-      {/* Hero Banner Luxo Dark + Dourado */}
-      <section className="relative overflow-hidden border-b border-[#D4AF37]/20 bg-[radial-gradient(ellipse_at_top,_rgba(212,175,55,0.12),_#09090B_65%)] py-12 sm:py-16 px-4">
-        <div className="max-w-5xl mx-auto text-center space-y-6">
+    <main className="min-h-screen bg-[#050505]">
+      {/* Hero Banner Luxo */}
+      <section className="relative py-16 sm:py-24 px-4 bg-[radial-gradient(ellipse_at_top,_rgba(201,151,62,0.09),_#050505_65%)]">
+        <div className="max-w-4xl mx-auto text-center space-y-8">
           <BrandBanner />
 
-          <h1
-            style={{ fontFamily: "var(--font-cormorant), serif" }}
-            className="text-3xl sm:text-5xl font-semibold tracking-wide text-zinc-100"
-          >
-            Eternize seus melhores momentos
+          <h1 className="heading-cinzel text-gold-metallic text-2xl sm:text-4xl font-semibold leading-relaxed">
+            Eternize Seus Melhores Momentos
           </h1>
-          <p className="text-zinc-400 max-w-2xl mx-auto text-sm sm:text-base">
-            Encontre suas fotos por evento ou reconhecimento facial e baixe em
-            alta resolução sem marca d&apos;água.
+
+          <p className="text-[#EAEAEA]/75 max-w-xl mx-auto text-xs sm:text-sm font-light tracking-[0.14em] leading-relaxed">
+            Encontre seus registros por evento ou reconhecimento facial e faça o
+            download em alta resolução.
           </p>
 
           <form
             action="/"
             method="GET"
-            className="max-w-2xl mx-auto flex flex-col sm:flex-row gap-2.5"
+            className="max-w-2xl mx-auto flex flex-col sm:flex-row gap-3 pt-2"
           >
             <input
               type="text"
               name="q"
               defaultValue={trimmedQ}
-              placeholder="Buscar evento ou cidade (ex: Betim, Maratona...)"
-              className="flex-1 bg-[#141418] border border-zinc-700 text-zinc-100 placeholder:text-zinc-500 rounded-xl px-4 py-3.5 text-sm focus:outline-none focus:border-[#D4AF37]"
+              placeholder="BUSCAR EVENTO OU CIDADE..."
+              className="flex-1 bg-[#0B0B0D] border border-[#C9973E]/50 text-[#EAEAEA] placeholder:text-[#EAEAEA]/35 rounded-sm px-5 py-3.5 text-xs tracking-[0.14em] focus:outline-none focus:border-[#F7DC88] transition"
             />
             {category !== "Todas" && (
               <input type="hidden" name="category" value={category} />
             )}
             <button
               type="submit"
-              className="bg-gradient-to-r from-[#C59B38] via-[#DFBD69] to-[#B88B28] hover:brightness-110 text-zinc-950 font-bold px-7 py-3.5 rounded-xl transition cursor-pointer"
+              className="btn-gold-minimal px-8 py-3.5 rounded-sm text-xs"
             >
-              Buscar Eventos
+              Buscar
             </button>
           </form>
 
-          <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
+          <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             {CATEGORIES.map((cat) => {
               const active = category === cat;
               const href =
@@ -93,10 +91,10 @@ export default async function HomePage({
                 <Link
                   key={cat}
                   href={href}
-                  className={`text-xs font-semibold px-4 py-1.5 rounded-full transition border ${
+                  className={`text-[10px] font-light uppercase tracking-[0.18em] px-4 py-2 rounded-sm border transition ${
                     active
-                      ? "bg-[#D4AF37] text-zinc-950 border-[#D4AF37]"
-                      : "bg-[#141418] text-zinc-300 border-zinc-800 hover:border-[#D4AF37]/50 hover:text-[#E6C97A]"
+                      ? "border-[#F7DC88] text-[#F7DC88] bg-[#C9973E]/10 shadow-[0_0_16px_rgba(247,220,136,0.28)]"
+                      : "border-[#C9973E]/30 text-[#EAEAEA]/70 hover:border-[#C9973E] hover:text-[#F7DC88]"
                   }`}
                 >
                   {cat}
@@ -107,80 +105,84 @@ export default async function HomePage({
         </div>
       </section>
 
+      <div className="max-w-6xl mx-auto px-4">
+        <div className="divider-gold" />
+      </div>
+
       {/* Grade de Eventos */}
-      <section className="max-w-6xl mx-auto py-12 px-4 space-y-6">
-        <div className="flex items-center justify-between border-b border-zinc-800/80 pb-4">
-          <h2
-            style={{ fontFamily: "var(--font-cormorant), serif" }}
-            className="text-2xl sm:text-3xl font-semibold text-zinc-100"
-          >
-            {trimmedQ ? `Resultados para "${trimmedQ}"` : "Eventos Recentes"}
+      <section className="max-w-6xl mx-auto py-16 px-4 space-y-10">
+        <div className="flex items-end justify-between gap-4">
+          <h2 className="heading-cinzel text-gold-metallic text-xl sm:text-2xl font-normal">
+            {trimmedQ ? `Resultados: ${trimmedQ}` : "Galerias em Destaque"}
           </h2>
-          <span className="text-xs sm:text-sm text-zinc-400">
+          <span className="text-[11px] uppercase tracking-[0.16em] text-[#EAEAEA]/50">
             {events.length} evento(s)
           </span>
         </div>
 
         {events.length === 0 ? (
-          <div className="bg-[#121216] rounded-2xl border border-zinc-800 p-12 text-center space-y-3">
-            <p className="text-zinc-400">
+          <div className="bg-[#0B0B0D] rounded-sm border border-[#C9973E]/25 p-16 text-center space-y-4">
+            <p className="text-xs tracking-[0.14em] text-[#EAEAEA]/60 uppercase">
               Nenhum evento encontrado para essa busca.
             </p>
             <Link
               href="/"
-              className="inline-block text-sm font-semibold text-[#E6C97A] hover:underline"
+              className="inline-block btn-gold-minimal px-6 py-2.5 rounded-sm text-xs"
             >
-              Limpar filtros
+              Ver Todos
             </Link>
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
             {events.map((ev) => {
               const cover = ev.coverUrl || ev.photos[0]?.previewUrl;
               return (
                 <Link
                   key={ev.id}
                   href={`/eventos/${ev.slug}`}
-                  className="group bg-[#121216] rounded-2xl border border-zinc-800 hover:border-[#D4AF37]/60 overflow-hidden transition flex flex-col shadow-lg"
+                  className="group bg-[#0B0B0D] rounded-sm border border-[#C9973E]/30 hover:border-[#F7DC88] hover:shadow-[0_0_20px_rgba(247,220,136,0.16)] overflow-hidden transition duration-300 flex flex-col"
                 >
-                  <div className="aspect-[16/10] bg-[#18181D] overflow-hidden relative">
+                  <div className="aspect-[16/10] bg-[#050505] overflow-hidden relative">
                     {cover ? (
                       <img
                         src={cover}
                         alt={ev.title}
-                        className="w-full h-full object-cover group-hover:scale-105 transition duration-500 select-none"
+                        className="w-full h-full object-cover group-hover:scale-105 transition duration-700 select-none"
                       />
                     ) : (
-                      <div className="w-full h-full flex items-center justify-center text-zinc-500 text-sm">
-                        Sem fotos publicadas ainda
+                      <div className="w-full h-full flex items-center justify-center text-[#EAEAEA]/35 text-[11px] uppercase tracking-[0.18em]">
+                        Aguardando fotos
                       </div>
                     )}
-                    <span className="absolute top-3 left-3 bg-[#09090B]/85 border border-[#D4AF37]/50 text-[#E6C97A] text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-md">
+                    <span className="absolute top-3 left-3 bg-[#050505]/90 border border-[#C9973E]/60 text-[#F7DC88] text-[9px] font-light uppercase tracking-[0.2em] px-2.5 py-1">
                       {ev.category}
                     </span>
                   </div>
 
-                  <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
-                    <div>
-                      <h3 className="text-lg font-bold text-zinc-100 group-hover:text-[#E6C97A] transition">
+                  <div className="p-6 flex-1 flex flex-col justify-between space-y-5">
+                    <div className="space-y-2">
+                      <h3 className="font-cinzel text-sm sm:text-base font-normal tracking-[0.18em] text-[#EAEAEA] group-hover:text-[#F7DC88] uppercase transition">
                         {ev.title}
                       </h3>
-                      <p className="text-xs sm:text-sm text-zinc-400 mt-1">
-                        📍 {ev.city}/{ev.state} • 📅{" "}
+                      <p className="text-[11px] tracking-[0.12em] text-[#EAEAEA]/60 uppercase">
+                        {ev.city}/{ev.state} &bull;{" "}
                         {new Date(ev.eventDate).toLocaleDateString("pt-BR")}
                       </p>
-                      <p className="text-xs text-zinc-500 mt-1">
-                        Por {ev.photographer.name}
+                      <p className="text-[10px] tracking-[0.14em] text-[#C9973E]/80 uppercase">
+                        {ev.photographer.name}
                       </p>
                     </div>
 
-                    <div className="pt-3 border-t border-zinc-800/80 flex items-center justify-between text-sm">
-                      <span className="text-zinc-400 font-medium">
-                        {ev._count.photos} fotos
-                      </span>
-                      <span className="font-bold text-[#E6C97A]">
-                        R$ {(ev.defaultPrice / 100).toFixed(2).replace(".", ",")}
-                      </span>
+                    <div className="space-y-3">
+                      <div className="divider-gold" />
+                      <div className="flex items-center justify-between text-xs tracking-[0.14em]">
+                        <span className="text-[#EAEAEA]/60 uppercase text-[10px]">
+                          {ev._count.photos} fotos
+                        </span>
+                        <span className="font-normal text-[#F7DC88]">
+                          R$ {(ev.defaultPrice / 100).toFixed(2).replace(".", ",")}
+                        </span>
+                      </div>
                     </div>
                   </div>
                 </Link>

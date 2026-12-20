@@ -43,42 +43,46 @@ export function CheckoutClient({ user }: { user: SessionPayload | null }) {
 
   if (items.length === 0) {
     return (
-      <div className="bg-[#121216] p-10 rounded-2xl border border-zinc-800 text-center space-y-4">
-        <p className="text-zinc-400">Seu carrinho está vazio.</p>
+      <div className="bg-[#0B0B0D] p-14 rounded-sm border border-[#C9973E]/25 text-center space-y-6">
+        <p className="text-xs uppercase tracking-[0.16em] text-[#EAEAEA]/60">
+          Sua sacola está vazia.
+        </p>
         <Link
           href="/"
-          className="inline-block bg-gradient-to-r from-[#C59B38] to-[#DFBD69] text-zinc-950 font-bold px-6 py-2.5 rounded-xl transition"
+          className="inline-block btn-gold-minimal px-8 py-3 rounded-sm text-xs"
         >
-          Explorar Eventos
+          Explorar Galerias
         </Link>
       </div>
     );
   }
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-      <div className="lg:col-span-2 space-y-3">
+    <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="lg:col-span-2 space-y-4">
         {items.map((item) => (
           <div
             key={item.id}
-            className="bg-[#121216] p-4 rounded-xl border border-zinc-800 flex items-center gap-4"
+            className="bg-[#0B0B0D] p-4 rounded-sm border border-[#C9973E]/25 flex items-center gap-4"
           >
             <img
               src={item.previewUrl}
               alt="Foto selecionada"
-              className="w-24 h-18 object-cover rounded-lg select-none"
+              className="w-24 h-18 object-cover rounded-sm select-none"
               onContextMenu={(e) => e.preventDefault()}
             />
-            <div className="flex-1 min-w-0">
-              <p className="font-bold text-zinc-100 truncate">{item.eventTitle}</p>
-              <p className="text-sm font-semibold text-[#E6C97A]">
+            <div className="flex-1 min-w-0 space-y-1">
+              <p className="font-cinzel text-xs tracking-[0.16em] uppercase text-[#EAEAEA] truncate">
+                {item.eventTitle}
+              </p>
+              <p className="text-xs text-[#F7DC88]">
                 R$ {(item.priceCents / 100).toFixed(2).replace(".", ",")}
               </p>
             </div>
             <button
               type="button"
               onClick={() => removeItem(item.id)}
-              className="text-xs text-red-400 hover:underline"
+              className="text-[10px] uppercase tracking-[0.14em] text-[#EAEAEA]/50 hover:text-[#F7DC88] cursor-pointer"
             >
               Remover
             </button>
@@ -86,48 +90,52 @@ export function CheckoutClient({ user }: { user: SessionPayload | null }) {
         ))}
       </div>
 
-      <div className="bg-[#121216] p-6 rounded-2xl border border-[#D4AF37]/30 h-fit space-y-3">
-        <h2 className="text-lg font-bold text-[#E6C97A]">Resumo do Pedido</h2>
-        <div className="flex justify-between text-sm text-zinc-400">
-          <span>Subtotal ({items.length} foto(s))</span>
+      <div className="bg-[#0B0B0D] p-7 rounded-sm border border-[#C9973E]/40 h-fit space-y-4">
+        <h2 className="heading-cinzel text-sm text-[#F7DC88]">Resumo</h2>
+        <div className="divider-gold" />
+
+        <div className="flex justify-between text-xs text-[#EAEAEA]/70">
+          <span>Subtotal ({items.length})</span>
           <span>R$ {(subtotalCents / 100).toFixed(2).replace(".", ",")}</span>
         </div>
 
         {discountCents > 0 && (
-          <div className="flex justify-between text-sm font-semibold text-emerald-400">
+          <div className="flex justify-between text-xs text-[#F7DC88]">
             <span>Desconto Pacote</span>
             <span>- R$ {(discountCents / 100).toFixed(2).replace(".", ",")}</span>
           </div>
         )}
 
-        <div className="flex justify-between text-lg font-extrabold text-zinc-100 pt-3 border-t border-zinc-800">
-          <span>Total</span>
-          <span className="text-[#E6C97A]">
+        <div className="divider-gold" />
+
+        <div className="flex justify-between text-sm uppercase tracking-[0.16em]">
+          <span className="text-[#EAEAEA]">Total</span>
+          <span className="text-[#F7DC88]">
             R$ {(totalCents / 100).toFixed(2).replace(".", ",")}
           </span>
         </div>
 
         {error && (
-          <p className="text-sm text-red-300 bg-red-500/10 border border-red-500/30 p-3 rounded-lg">
+          <p className="text-xs text-[#F7DC88] bg-[#7A5618]/20 border border-[#C9973E]/40 p-3 rounded-sm">
             {error}
           </p>
         )}
 
         {!user ? (
-          <div className="bg-[#D4AF37]/10 border border-[#D4AF37]/30 p-4 rounded-xl space-y-3 text-sm">
-            <p className="text-zinc-200 font-medium">
-              Entre ou crie sua conta para receber os downloads das suas fotos:
+          <div className="bg-[#050505] border border-[#C9973E]/30 p-4 rounded-sm space-y-4 text-xs">
+            <p className="text-[#EAEAEA]/80 leading-relaxed">
+              Entre ou crie sua conta para liberar o download das imagens originais:
             </p>
-            <div className="flex gap-2">
+            <div className="flex gap-3">
               <Link
                 href="/login"
-                className="flex-1 text-center bg-gradient-to-r from-[#C59B38] to-[#DFBD69] text-zinc-950 font-bold py-2 rounded-lg"
+                className="flex-1 text-center btn-gold-minimal py-2.5 rounded-sm text-[11px]"
               >
                 Entrar
               </Link>
               <Link
                 href="/register"
-                className="flex-1 text-center bg-[#18181D] border border-zinc-700 text-zinc-200 font-semibold py-2 rounded-lg"
+                className="flex-1 text-center border border-[#7A5618] text-[#EAEAEA] hover:border-[#C9973E] py-2.5 rounded-sm text-[11px] uppercase tracking-[0.14em]"
               >
                 Cadastrar
               </Link>
@@ -138,7 +146,7 @@ export function CheckoutClient({ user }: { user: SessionPayload | null }) {
             type="button"
             disabled={loading}
             onClick={handleCreateOrder}
-            className="w-full bg-gradient-to-r from-[#C59B38] via-[#DFBD69] to-[#B88B28] hover:brightness-110 text-zinc-950 font-bold py-3 rounded-xl transition cursor-pointer"
+            className="btn-gold-minimal w-full py-3.5 rounded-sm text-xs"
           >
             {loading ? "Gerando Pix..." : "Gerar Pagamento Pix"}
           </button>

@@ -50,7 +50,7 @@ export function SelfieSearchModal({
       }, 50);
     } catch {
       setError(
-        "Não foi possível acessar a câmera. Você pode enviar uma foto/selfie pelo botão abaixo."
+        "Não foi possível acessar a câmera. Você pode enviar uma foto pelo botão abaixo."
       );
     }
   }
@@ -65,7 +65,7 @@ export function SelfieSearchModal({
       return;
     }
 
-    setStatus("Comparando seu rosto com as fotos do evento...");
+    setStatus("Comparando seu rosto com a galeria...");
     const res = await fetch(`/api/events/${eventSlug}/search-face`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -83,7 +83,7 @@ export function SelfieSearchModal({
 
     if (data.indexedFacesCount === 0) {
       setError(
-        "O fotógrafo ainda não ativou a indexação por IA nas fotos deste evento."
+        "A indexação facial ainda não foi ativada para este evento."
       );
       return;
     }
@@ -93,7 +93,7 @@ export function SelfieSearchModal({
     );
     if (ids.length === 0) {
       setError(
-        `Nenhuma foto sua foi encontrada entre ${data.indexedFacesCount} rosto(s) mapeado(s). Tente outra selfie!`
+        `Nenhuma foto localizada entre ${data.indexedFacesCount} rosto(s) indexado(s). Tente outra selfie.`
       );
       return;
     }
@@ -150,15 +150,15 @@ export function SelfieSearchModal({
         stopCamera();
         onClose();
       }}
-      className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs flex items-center justify-center p-4"
+      className="fixed inset-0 z-50 bg-black/85 backdrop-blur-xs flex items-center justify-center p-4"
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="w-full max-w-md bg-[#121216] border border-[#D4AF37]/30 rounded-2xl p-6 space-y-4 shadow-2xl"
+        className="w-full max-w-md bg-[#0B0B0D] border border-[#C9973E]/60 rounded-sm p-7 space-y-5 shadow-2xl"
       >
         <div className="flex items-center justify-between">
-          <h2 className="text-lg font-bold text-[#E6C97A]">
-            🤳 Buscar minhas fotos por IA
+          <h2 className="heading-cinzel text-sm text-[#F7DC88]">
+            Busca Facial (IA)
           </h2>
           <button
             type="button"
@@ -166,15 +166,17 @@ export function SelfieSearchModal({
               stopCamera();
               onClose();
             }}
-            className="text-zinc-400 hover:text-white font-semibold"
+            className="text-xs uppercase tracking-[0.16em] text-[#EAEAEA]/60 hover:text-[#F7DC88] cursor-pointer"
           >
-            ✕
+            &times;
           </button>
         </div>
 
-        <p className="text-sm text-zinc-400">
-          Tire uma selfie ou envie uma foto do seu rosto. Nossa IA vai encontrar
-          suas fotos neste evento automaticamente.
+        <div className="divider-gold" />
+
+        <p className="text-xs tracking-[0.12em] text-[#EAEAEA]/75 leading-relaxed">
+          Tire uma selfie ou envie uma fotografia nítida do seu rosto para
+          filtrar seus registros automaticamente.
         </p>
 
         {cameraActive && (
@@ -184,15 +186,15 @@ export function SelfieSearchModal({
               autoPlay
               playsInline
               muted
-              className="w-full rounded-xl bg-black aspect-video object-cover -scale-x-100 border border-zinc-800"
+              className="w-full rounded-sm bg-black aspect-video object-cover -scale-x-100 border border-[#C9973E]/40"
             />
             <button
               type="button"
               disabled={loading}
               onClick={handleCaptureSelfie}
-              className="w-full bg-gradient-to-r from-[#C59B38] to-[#DFBD69] text-zinc-950 font-bold py-3 rounded-xl transition"
+              className="btn-gold-minimal w-full py-3 rounded-sm text-xs"
             >
-              {loading ? "Analisando..." : "📸 Capturar Selfie e Buscar"}
+              {loading ? "Analisando..." : "Capturar Selfie e Buscar"}
             </button>
           </div>
         )}
@@ -202,14 +204,14 @@ export function SelfieSearchModal({
             type="button"
             disabled={loading}
             onClick={startCamera}
-            className="w-full bg-[#18181D] hover:bg-[#22222A] border border-zinc-700 text-zinc-100 font-semibold py-3 rounded-xl transition"
+            className="btn-gold-minimal w-full py-3 rounded-sm text-xs"
           >
-            📷 Abrir Câmera para Selfie
+            Abrir Câmera
           </button>
         )}
 
-        <label className="block w-full text-center cursor-pointer bg-[#D4AF37]/10 hover:bg-[#D4AF37]/20 text-[#E6C97A] font-semibold py-3 rounded-xl border border-[#D4AF37]/30 transition">
-          📁 Ou enviar uma foto do aparelho
+        <label className="block w-full text-center cursor-pointer border border-[#7A5618] hover:border-[#C9973E] text-[#EAEAEA] text-xs uppercase tracking-[0.15em] py-3 rounded-sm transition">
+          Enviar Foto do Aparelho
           <input
             type="file"
             accept="image/jpeg,image/png,image/webp"
@@ -220,13 +222,13 @@ export function SelfieSearchModal({
         </label>
 
         {status && (
-          <p className="text-sm text-center font-medium text-[#E6C97A]">
+          <p className="text-xs text-center tracking-[0.12em] text-[#F7DC88]">
             {status}
           </p>
         )}
 
         {error && (
-          <p className="text-sm text-red-300 bg-red-500/10 border border-red-500/30 p-3 rounded-xl">
+          <p className="text-xs text-[#F7DC88] bg-[#7A5618]/20 border border-[#C9973E]/40 p-3 rounded-sm">
             {error}
           </p>
         )}

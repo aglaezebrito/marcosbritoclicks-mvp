@@ -20,21 +20,27 @@ export function CheckPaymentButton({ orderId }: { orderId: string }) {
     if (data.paid) {
       router.refresh();
     } else {
-      setMsg("Pagamento ainda não confirmado pelo banco. Aguarde alguns segundos e tente novamente.");
+      setMsg(
+        "Pagamento ainda não confirmado pelo banco. Aguarde alguns segundos e tente novamente."
+      );
     }
   }
 
   return (
-    <div className="space-y-2">
+    <div className="space-y-3">
       <button
         type="button"
         disabled={loading}
         onClick={handleCheck}
-        className="w-full bg-gradient-to-r from-[#C59B38] via-[#DFBD69] to-[#B88B28] hover:brightness-110 text-zinc-950 font-bold py-3 rounded-xl transition cursor-pointer"
+        className="btn-gold-minimal w-full py-3.5 rounded-sm text-xs"
       >
-        {loading ? "Verificando no banco..." : "🔄 Já paguei o Pix — Liberar Fotos"}
+        {loading ? "Verificando..." : "Já paguei o Pix — Liberar Fotos"}
       </button>
-      {msg && <p className="text-xs text-amber-300 text-center">{msg}</p>}
+      {msg && (
+        <p className="text-xs text-[#F7DC88]/80 text-center tracking-[0.1em]">
+          {msg}
+        </p>
+      )}
     </div>
   );
 }

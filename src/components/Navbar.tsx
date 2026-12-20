@@ -16,29 +16,26 @@ export function Navbar({ user }: { user: SessionPayload | null }) {
   }
 
   return (
-    <header className="sticky top-0 z-40 bg-[#09090B]/90 backdrop-blur-md border-b border-[#D4AF37]/20">
-      <div className="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between gap-4">
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <span
-            style={{ fontFamily: "var(--font-cormorant), serif" }}
-            className="w-9 h-9 rounded-full border border-[#D4AF37]/60 bg-[#141418] flex items-center justify-center text-base font-bold text-[#E6C97A] group-hover:border-[#E6C97A] transition"
-          >
+    <header className="sticky top-0 z-40 bg-[#050505]/95 backdrop-blur-md">
+      <div className="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between gap-4">
+        <Link href="/" className="flex items-center gap-3 group">
+          <span className="font-cinzel w-10 h-10 rounded-full border border-[#C9973E] flex items-center justify-center text-sm font-semibold text-[#F7DC88] group-hover:shadow-[0_0_16px_rgba(247,220,136,0.35)] transition">
             MB
           </span>
           <div className="leading-tight">
-            <span className="block text-xs sm:text-sm font-light tracking-[0.22em] text-zinc-100 uppercase">
+            <span className="block text-[11px] sm:text-xs font-light tracking-[0.26em] text-[#EAEAEA] uppercase">
               Marcos Brito
             </span>
-            <span className="block text-[10px] font-semibold tracking-[0.35em] text-[#D4AF37] uppercase">
+            <span className="block text-[9px] font-normal tracking-[0.38em] text-[#C9973E] uppercase">
               Clicks
             </span>
           </div>
         </Link>
 
-        <nav className="flex items-center gap-3 sm:gap-5 text-xs sm:text-sm font-medium">
+        <nav className="flex items-center gap-4 sm:gap-6 text-[11px] font-light tracking-[0.16em] uppercase">
           <Link
             href="/"
-            className="text-zinc-300 hover:text-[#E6C97A] transition hidden sm:inline"
+            className="text-[#EAEAEA]/80 hover:text-[#F7DC88] transition hidden sm:inline"
           >
             Eventos
           </Link>
@@ -47,14 +44,14 @@ export function Navbar({ user }: { user: SessionPayload | null }) {
             <>
               <Link
                 href="/meus-pedidos"
-                className="text-zinc-300 hover:text-[#E6C97A] transition"
+                className="text-[#EAEAEA]/80 hover:text-[#F7DC88] transition"
               >
-                Meus Pedidos
+                Pedidos
               </Link>
               {(user.role === "PHOTOGRAPHER" || user.role === "ADMIN") && (
                 <Link
                   href="/dashboard"
-                  className="text-[#E6C97A] hover:text-[#F5E1A4] font-semibold transition"
+                  className="text-[#F7DC88] hover:drop-shadow-[0_0_8px_rgba(247,220,136,0.4)] transition"
                 >
                   Painel
                 </Link>
@@ -62,7 +59,7 @@ export function Navbar({ user }: { user: SessionPayload | null }) {
               <button
                 type="button"
                 onClick={handleLogout}
-                className="text-xs text-zinc-400 hover:text-red-400 underline"
+                className="text-[#EAEAEA]/60 hover:text-[#F7DC88] transition cursor-pointer uppercase tracking-[0.16em]"
               >
                 Sair
               </button>
@@ -71,15 +68,15 @@ export function Navbar({ user }: { user: SessionPayload | null }) {
             <>
               <Link
                 href="/login"
-                className="text-zinc-300 hover:text-[#E6C97A] transition"
+                className="text-[#EAEAEA]/80 hover:text-[#F7DC88] transition"
               >
                 Entrar
               </Link>
               <Link
                 href="/register"
-                className="border border-[#D4AF37]/50 text-[#E6C97A] hover:bg-[#D4AF37]/10 px-3.5 py-1.5 rounded-lg transition hidden sm:inline-block"
+                className="btn-gold-minimal px-4 py-2 rounded-sm hidden sm:inline-block"
               >
-                Sou Fotógrafo
+                Fotógrafo
               </Link>
             </>
           )}
@@ -87,16 +84,19 @@ export function Navbar({ user }: { user: SessionPayload | null }) {
           <button
             type="button"
             onClick={() => setIsOpen(true)}
-            className="relative bg-[#16161B] hover:bg-[#1E1E25] border border-[#D4AF37]/40 text-[#E6C97A] font-semibold px-3.5 py-2 rounded-lg transition flex items-center gap-1.5"
+            className="btn-gold-minimal px-4 py-2 rounded-sm flex items-center gap-2"
           >
-            <span>🛒</span>
-            <span className="hidden sm:inline">Carrinho</span>
-            <span className="bg-gradient-to-r from-[#D4AF37] to-[#B88B28] text-zinc-950 text-xs font-bold px-1.5 py-0.5 rounded-full">
-              {items.length}
-            </span>
+            <svg className="w-3.5 h-3.5 text-[#C9973E]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <path d="M16 10a4 4 0 0 1-8 0" />
+            </svg>
+            <span className="hidden sm:inline">Sacola</span>
+            <span className="text-[#F7DC88] font-normal">({items.length})</span>
           </button>
         </nav>
       </div>
+      <div className="divider-gold" />
     </header>
   );
 }

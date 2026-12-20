@@ -26,37 +26,36 @@ export default async function EventPublicPage({
   }
 
   return (
-    <main className="min-h-screen bg-[#09090B] py-8 px-4">
-      <div className="max-w-6xl mx-auto space-y-6">
-        <div className="bg-[#121216] border border-[#D4AF37]/30 text-zinc-100 rounded-2xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-          <div className="space-y-2">
+    <main className="min-h-screen bg-[#050505] py-12 px-4">
+      <div className="max-w-6xl mx-auto space-y-8">
+        <div className="bg-[#0B0B0D] border border-[#C9973E]/35 rounded-sm p-8 flex flex-col md:flex-row md:items-center md:justify-between gap-6">
+          <div className="space-y-3">
             <Link
               href="/"
-              className="text-xs font-semibold text-[#E6C97A] hover:underline"
+              className="text-[11px] uppercase tracking-[0.18em] text-[#C9973E] hover:text-[#F7DC88] transition inline-block"
             >
-              ← Voltar para todos os eventos
+              &larr; Voltar para galerias
             </Link>
-            <h1
-              style={{ fontFamily: "var(--font-cormorant), serif" }}
-              className="text-3xl sm:text-4xl font-semibold text-zinc-100"
-            >
+            <h1 className="heading-cinzel text-gold-metallic text-2xl sm:text-3xl font-semibold">
               {event.title}
             </h1>
-            <p className="text-sm text-zinc-400">
-              📍 {event.city}/{event.state} • 📅{" "}
-              {new Date(event.eventDate).toLocaleDateString("pt-BR")} • 📷{" "}
+            <p className="text-xs tracking-[0.15em] text-[#EAEAEA]/70 uppercase">
+              {event.city}/{event.state} &bull;{" "}
+              {new Date(event.eventDate).toLocaleDateString("pt-BR")} &bull;{" "}
               {event.photographer.name}
             </p>
             {event.description && (
-              <p className="text-sm text-zinc-400 max-w-2xl">
+              <p className="text-xs text-[#EAEAEA]/65 tracking-[0.1em] max-w-2xl leading-relaxed">
                 {event.description}
               </p>
             )}
           </div>
 
-          <div className="bg-[#18181D] border border-[#D4AF37]/30 px-6 py-3.5 rounded-xl text-center shrink-0">
-            <p className="text-xs text-zinc-400">Fotos disponíveis</p>
-            <p className="text-2xl font-extrabold text-[#E6C97A]">
+          <div className="bg-[#050505] border border-[#C9973E]/40 px-7 py-4 rounded-sm text-center shrink-0">
+            <p className="text-[10px] uppercase tracking-[0.18em] text-[#EAEAEA]/55">
+              Registros
+            </p>
+            <p className="font-cinzel text-2xl text-[#F7DC88] mt-1">
               {event.photos.length}
             </p>
           </div>

@@ -1,27 +1,27 @@
 import type { Metadata } from "next";
-import { Montserrat, Cormorant_Garamond } from "next/font/google";
+import { Cinzel, Montserrat } from "next/font/google";
 import "./globals.css";
 import { getSession } from "@/lib/auth";
 import { CartProvider } from "@/components/CartProvider";
 import { Navbar } from "@/components/Navbar";
 import { CartDrawer } from "@/components/CartDrawer";
 
-const montserrat = Montserrat({
+const cinzel = Cinzel({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-montserrat",
+  weight: ["400", "600"],
+  variable: "--font-cinzel",
 });
 
-const cormorant = Cormorant_Garamond({
+const montserrat = Montserrat({
   subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  variable: "--font-cormorant",
+  weight: ["300", "400"],
+  variable: "--font-montserrat",
 });
 
 export const metadata: Metadata = {
   title: "Marcos Brito Clicks • Fotografias e Vídeos",
   description:
-    "Encontre e adquira suas melhores fotos de eventos em alta resolução.",
+    "Galeria exclusiva de fotografias e vídeos em alta resolução.",
 };
 
 export default async function RootLayout({
@@ -32,9 +32,9 @@ export default async function RootLayout({
   const session = await getSession();
 
   return (
-    <html lang="pt-BR" className={`${montserrat.variable} ${cormorant.variable}`}>
+    <html lang="pt-BR" className={`${cinzel.variable} ${montserrat.variable}`}>
       <body
-        className={`${montserrat.className} antialiased bg-[#09090B] text-zinc-100 min-h-screen`}
+        className={`${montserrat.className} font-light tracking-[0.12em] antialiased bg-[#050505] text-[#EAEAEA] min-h-screen`}
       >
         <CartProvider>
           <Navbar user={session} />

@@ -132,17 +132,17 @@ export function PhotoUploader({
 
   return (
     <div className="space-y-8">
-      <div className="bg-[#121216] p-6 rounded-2xl border-2 border-dashed border-[#D4AF37]/40 text-center space-y-3">
-        <h2 className="text-lg font-bold text-[#E6C97A]">
-          Enviar Fotos para este Evento
+      <div className="bg-[#0B0B0D] p-8 rounded-sm border border-[#C9973E]/40 text-center space-y-4">
+        <h2 className="heading-cinzel text-sm text-[#F7DC88]">
+          Enviar Fotografias
         </h2>
-        <p className="text-sm text-zinc-400">
-          A marca d&apos;água e o reconhecimento facial em alta resolução são
-          aplicados automaticamente no envio.
+        <p className="text-xs tracking-[0.12em] text-[#EAEAEA]/65">
+          Marca d&apos;água vetorial e indexação facial são aplicadas
+          automaticamente no envio.
         </p>
 
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <label className="inline-block cursor-pointer bg-gradient-to-r from-[#C59B38] via-[#DFBD69] to-[#B88B28] hover:brightness-110 text-zinc-950 font-bold px-6 py-3 rounded-xl transition">
+        <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+          <label className="btn-gold-minimal px-7 py-3 rounded-sm text-xs inline-block">
             {uploading ? "Processando..." : "Selecionar Fotos"}
             <input
               type="file"
@@ -159,11 +159,11 @@ export function PhotoUploader({
               type="button"
               disabled={indexing || uploading}
               onClick={() => handleIndexAll(true)}
-              className="bg-[#18181D] hover:bg-[#22222A] border border-zinc-700 text-zinc-100 font-semibold px-5 py-3 rounded-xl transition"
+              className="border border-[#7A5618] hover:border-[#C9973E] text-[#EAEAEA] text-xs uppercase tracking-[0.14em] px-5 py-3 rounded-sm transition cursor-pointer"
             >
               {indexing
                 ? "Indexando..."
-                : `🤖 Indexar Pendentes (${pendingCount})`}
+                : `Indexar Pendentes (${pendingCount})`}
             </button>
           )}
 
@@ -172,44 +172,42 @@ export function PhotoUploader({
               type="button"
               disabled={indexing || uploading}
               onClick={() => handleIndexAll(false)}
-              className="bg-[#18181D] hover:bg-[#22222A] border border-zinc-800 text-zinc-300 font-semibold px-4 py-3 rounded-xl transition text-sm"
+              className="border border-[#7A5618]/60 hover:border-[#C9973E] text-[#EAEAEA]/70 hover:text-[#F7DC88] text-xs uppercase tracking-[0.14em] px-5 py-3 rounded-sm transition cursor-pointer"
             >
-              {indexing
-                ? "Reindexando..."
-                : "🔄 Reindexar Todas (Alta Precisão)"}
+              {indexing ? "Reindexando..." : "Reindexar Todas (IA)"}
             </button>
           )}
         </div>
 
         {progress && (
-          <p className="text-sm font-medium text-[#E6C97A]">{progress}</p>
+          <p className="text-xs tracking-[0.12em] text-[#F7DC88]">{progress}</p>
         )}
         {error && (
-          <p className="text-sm text-red-300 bg-red-500/10 border border-red-500/30 p-2 rounded-lg">
+          <p className="text-xs text-[#F7DC88] bg-[#7A5618]/20 border border-[#C9973E]/40 p-2.5 rounded-sm">
             {error}
           </p>
         )}
       </div>
 
-      <section className="space-y-4">
-        <h3 className="text-lg font-bold text-zinc-100">
-          Fotos Publicadas ({initialPhotos.length})
+      <section className="space-y-5">
+        <h3 className="heading-cinzel text-sm text-[#EAEAEA]">
+          Publicadas ({initialPhotos.length})
         </h3>
 
         {initialPhotos.length === 0 ? (
-          <p className="text-sm text-zinc-500">
-            Nenhuma foto enviada ainda para este evento.
+          <p className="text-xs tracking-[0.12em] text-[#EAEAEA]/50">
+            Nenhuma foto enviada ainda.
           </p>
         ) : (
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-5">
             {initialPhotos.map((photo) => {
               const isCover = coverUrl === photo.previewUrl;
               return (
                 <div
                   key={photo.id}
-                  className="bg-[#121216] rounded-xl border border-zinc-800 overflow-hidden flex flex-col"
+                  className="bg-[#0B0B0D] rounded-sm border border-[#C9973E]/25 overflow-hidden flex flex-col"
                 >
-                  <div className="aspect-[4/3] bg-[#18181D] overflow-hidden relative">
+                  <div className="aspect-[4/3] bg-[#050505] overflow-hidden relative">
                     <img
                       src={photo.previewUrl}
                       alt="Prévia com marca d'água"
@@ -217,25 +215,25 @@ export function PhotoUploader({
                       className="w-full h-full object-cover select-none"
                     />
                     <span
-                      className={`absolute top-2 right-2 text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                      className={`absolute top-2 right-2 text-[9px] uppercase tracking-[0.14em] px-2 py-0.5 rounded-sm border ${
                         photo.facesIndexed
-                          ? "bg-emerald-600/90 text-white"
-                          : "bg-zinc-900/90 text-zinc-300"
+                          ? "bg-[#050505]/90 border-[#C9973E] text-[#F7DC88]"
+                          : "bg-[#050505]/90 border-[#7A5618] text-[#EAEAEA]/60"
                       }`}
                     >
                       {photo.facesIndexed
-                        ? `IA: ${photo._count.faceEmbeddings} rosto(s)`
-                        : "IA pendente"}
+                        ? `IA: ${photo._count.faceEmbeddings}`
+                        : "Pendente"}
                     </span>
                   </div>
-                  <div className="p-2.5 flex items-center justify-between text-xs gap-1">
+                  <div className="p-3 flex items-center justify-between text-[10px] uppercase tracking-[0.14em] gap-1 border-t border-[#C9973E]/15">
                     <button
                       type="button"
                       onClick={() => handleSetCover(photo.previewUrl)}
-                      className={`font-semibold ${
+                      className={`cursor-pointer ${
                         isCover
-                          ? "text-[#E6C97A]"
-                          : "text-zinc-400 hover:text-zinc-100"
+                          ? "text-[#F7DC88]"
+                          : "text-[#EAEAEA]/55 hover:text-[#F7DC88]"
                       }`}
                     >
                       {isCover ? "★ Capa" : "☆ Usar capa"}
@@ -243,7 +241,7 @@ export function PhotoUploader({
                     <button
                       type="button"
                       onClick={() => handleDelete(photo.id)}
-                      className="text-red-400 hover:underline"
+                      className="text-[#EAEAEA]/50 hover:text-[#F7DC88] cursor-pointer"
                     >
                       Excluir
                     </button>

@@ -14,53 +14,55 @@ export default async function MyOrdersPage() {
   });
 
   return (
-    <main className="min-h-screen bg-[#09090B] py-10 px-4">
-      <div className="max-w-4xl mx-auto space-y-6">
-        <h1
-          style={{ fontFamily: "var(--font-cormorant), serif" }}
-          className="text-3xl font-semibold text-zinc-100"
-        >
-          Meus Pedidos
-        </h1>
+    <main className="min-h-screen bg-[#050505] py-14 px-4">
+      <div className="max-w-4xl mx-auto space-y-8">
+        <div className="space-y-4">
+          <h1 className="heading-cinzel text-gold-metallic text-2xl sm:text-3xl font-semibold">
+            Meus Pedidos
+          </h1>
+          <div className="divider-gold" />
+        </div>
 
         {orders.length === 0 ? (
-          <div className="bg-[#121216] p-10 rounded-2xl border border-zinc-800 text-center space-y-4">
-            <p className="text-zinc-400">Você ainda não realizou nenhum pedido.</p>
+          <div className="bg-[#0B0B0D] p-14 rounded-sm border border-[#C9973E]/25 text-center space-y-6">
+            <p className="text-xs uppercase tracking-[0.16em] text-[#EAEAEA]/60">
+              Você ainda não realizou nenhum pedido.
+            </p>
             <Link
               href="/"
-              className="inline-block bg-gradient-to-r from-[#C59B38] to-[#DFBD69] text-zinc-950 font-bold px-5 py-2.5 rounded-xl"
+              className="inline-block btn-gold-minimal px-8 py-3 rounded-sm text-xs"
             >
-              Ver Eventos
+              Ver Galerias
             </Link>
           </div>
         ) : (
-          <div className="space-y-3">
+          <div className="space-y-4">
             {orders.map((order) => (
               <Link
                 key={order.id}
                 href={`/meus-pedidos/${order.id}`}
-                className="bg-[#121216] p-5 rounded-2xl border border-zinc-800 hover:border-[#D4AF37]/60 transition flex items-center justify-between"
+                className="bg-[#0B0B0D] p-6 rounded-sm border border-[#C9973E]/25 hover:border-[#F7DC88] transition flex items-center justify-between gap-4"
               >
-                <div>
-                  <p className="font-bold text-zinc-100">
+                <div className="space-y-1">
+                  <p className="font-cinzel text-sm tracking-[0.18em] text-[#EAEAEA]">
                     Pedido #{order.id.slice(0, 8)}
                   </p>
-                  <p className="text-sm text-zinc-400">
-                    {order._count.items} foto(s) •{" "}
+                  <p className="text-xs text-[#EAEAEA]/55 tracking-[0.1em]">
+                    {order._count.items} foto(s) &bull;{" "}
                     {new Date(order.createdAt).toLocaleString("pt-BR")}
                   </p>
                 </div>
-                <div className="text-right space-y-1">
+                <div className="text-right space-y-2">
                   <span
-                    className={`inline-block text-xs font-bold px-2.5 py-1 rounded-full ${
+                    className={`inline-block text-[10px] uppercase tracking-[0.16em] px-3 py-1 rounded-sm border ${
                       order.status === "PAID"
-                        ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
-                        : "bg-amber-500/15 text-amber-300 border border-amber-500/30"
+                        ? "border-[#F7DC88] text-[#F7DC88] bg-[#C9973E]/15"
+                        : "border-[#7A5618] text-[#EAEAEA]/70"
                     }`}
                   >
-                    {order.status === "PAID" ? "Pago • Liberado" : "Aguardando Pix"}
+                    {order.status === "PAID" ? "Liberado" : "Aguardando Pix"}
                   </span>
-                  <p className="font-bold text-[#E6C97A]">
+                  <p className="text-sm text-[#F7DC88]">
                     R$ {(order.totalCents / 100).toFixed(2).replace(".", ",")}
                   </p>
                 </div>

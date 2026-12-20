@@ -25,56 +25,56 @@ export function CartDrawer() {
   }
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/75 backdrop-blur-xs">
-      <div className="w-full max-w-md bg-[#121216] border-l border-[#D4AF37]/25 h-full flex flex-col shadow-2xl">
-        <div className="p-5 border-b border-zinc-800 flex items-center justify-between">
-          <h2 className="text-lg font-bold text-[#E6C97A]">
-            Seu Carrinho ({items.length})
+    <div className="fixed inset-0 z-50 flex justify-end bg-black/80 backdrop-blur-xs">
+      <div className="w-full max-w-md bg-[#0B0B0D] border-l border-[#C9973E]/40 h-full flex flex-col shadow-2xl">
+        <div className="p-6 border-b border-[#C9973E]/20 flex items-center justify-between">
+          <h2 className="heading-cinzel text-sm text-[#F7DC88]">
+            Sacola ({items.length})
           </h2>
           <button
             type="button"
             onClick={() => setIsOpen(false)}
-            className="text-zinc-400 hover:text-white text-sm font-semibold px-2 py-1"
+            className="text-xs uppercase tracking-[0.16em] text-[#EAEAEA]/70 hover:text-[#F7DC88] cursor-pointer"
           >
-            Fechar ✕
+            Fechar &times;
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-5 space-y-3">
+        <div className="flex-1 overflow-y-auto p-6 space-y-4">
           {items.length === 0 ? (
-            <div className="text-center py-16 text-zinc-400 text-sm">
-              Seu carrinho está vazio.
+            <div className="text-center py-20 text-[#EAEAEA]/55 text-xs uppercase tracking-[0.15em] leading-relaxed">
+              Sua sacola está vazia.
               <br />
-              Escolha suas fotos na galeria de um evento!
+              Selecione suas fotografias na galeria.
             </div>
           ) : (
             items.map((item) => (
               <div
                 key={item.id}
-                className="flex items-center gap-3 p-3 rounded-xl border border-zinc-800 bg-[#18181D]"
+                className="flex items-center gap-3.5 p-3 rounded-sm border border-[#C9973E]/25 bg-[#050505]"
               >
                 <img
                   src={item.previewUrl}
-                  alt="Foto no carrinho"
-                  className="w-20 h-16 object-cover rounded-lg select-none"
+                  alt="Foto selecionada"
+                  className="w-20 h-16 object-cover rounded-sm select-none"
                   onContextMenu={(e) => e.preventDefault()}
                 />
-                <div className="flex-1 min-w-0">
+                <div className="flex-1 min-w-0 space-y-1">
                   <Link
                     href={`/eventos/${item.eventSlug}`}
                     onClick={() => setIsOpen(false)}
-                    className="text-sm font-semibold text-zinc-100 truncate block hover:text-[#E6C97A]"
+                    className="text-xs font-normal tracking-[0.12em] uppercase text-[#EAEAEA] truncate block hover:text-[#F7DC88]"
                   >
                     {item.eventTitle}
                   </Link>
-                  <p className="text-sm font-bold text-[#E6C97A]">
+                  <p className="text-xs text-[#F7DC88]">
                     R$ {(item.priceCents / 100).toFixed(2).replace(".", ",")}
                   </p>
                 </div>
                 <button
                   type="button"
                   onClick={() => removeItem(item.id)}
-                  className="text-xs text-red-400 hover:underline px-2"
+                  className="text-[10px] uppercase tracking-[0.14em] text-[#EAEAEA]/50 hover:text-[#F7DC88] px-2 cursor-pointer"
                 >
                   Remover
                 </button>
@@ -84,16 +84,16 @@ export function CartDrawer() {
         </div>
 
         {items.length > 0 && (
-          <div className="p-5 border-t border-zinc-800 bg-[#0F0F13] space-y-2.5">
+          <div className="p-6 border-t border-[#C9973E]/20 bg-[#050505] space-y-4">
             {discountCents > 0 && (
               <>
-                <div className="flex justify-between text-xs text-zinc-400">
+                <div className="flex justify-between text-xs text-[#EAEAEA]/60">
                   <span>Subtotal</span>
                   <span>
                     R$ {(subtotalCents / 100).toFixed(2).replace(".", ",")}
                   </span>
                 </div>
-                <div className="flex justify-between text-xs font-semibold text-emerald-400">
+                <div className="flex justify-between text-xs text-[#F7DC88]">
                   <span>Desconto Pacote</span>
                   <span>
                     - R$ {(discountCents / 100).toFixed(2).replace(".", ",")}
@@ -102,9 +102,11 @@ export function CartDrawer() {
               </>
             )}
 
-            <div className="flex items-center justify-between text-base font-bold text-zinc-100">
-              <span>Total</span>
-              <span className="text-[#E6C97A]">
+            <div className="divider-gold" />
+
+            <div className="flex items-center justify-between text-sm uppercase tracking-[0.16em]">
+              <span className="text-[#EAEAEA]">Total</span>
+              <span className="text-[#F7DC88]">
                 R$ {(totalCents / 100).toFixed(2).replace(".", ",")}
               </span>
             </div>
@@ -112,17 +114,17 @@ export function CartDrawer() {
             <button
               type="button"
               onClick={handleCheckout}
-              className="w-full bg-gradient-to-r from-[#C59B38] via-[#DFBD69] to-[#B88B28] hover:brightness-110 text-zinc-950 font-bold py-3 rounded-xl transition cursor-pointer"
+              className="btn-gold-minimal w-full py-3.5 rounded-sm text-xs"
             >
-              Finalizar Compra
+              Finalizar Pedido
             </button>
 
             <button
               type="button"
               onClick={clearCart}
-              className="w-full text-xs text-zinc-500 hover:text-zinc-300 underline"
+              className="w-full text-[10px] uppercase tracking-[0.16em] text-[#EAEAEA]/45 hover:text-[#F7DC88] cursor-pointer"
             >
-              Limpar carrinho
+              Limpar Sacola
             </button>
           </div>
         )}

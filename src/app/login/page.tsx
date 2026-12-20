@@ -35,26 +35,26 @@ export default function LoginPage() {
   }
 
   return (
-    <main className="min-h-screen flex items-center justify-center bg-[#09090B] px-4">
+    <main className="min-h-screen flex items-center justify-center bg-[#050505] px-4 py-12">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-md bg-[#121216] p-8 rounded-2xl border border-[#D4AF37]/30 space-y-4 shadow-2xl"
+        className="w-full max-w-md bg-[#0B0B0D] p-9 rounded-sm border border-[#C9973E]/40 space-y-6 shadow-2xl"
       >
-        <h1
-          style={{ fontFamily: "var(--font-cormorant), serif" }}
-          className="text-3xl font-semibold text-[#E6C97A]"
-        >
-          Entrar
-        </h1>
+        <div className="space-y-3 text-center">
+          <h1 className="heading-cinzel text-gold-metallic text-2xl font-semibold">
+            Entrar
+          </h1>
+          <div className="divider-gold" />
+        </div>
 
         {error && (
-          <p className="text-sm text-red-300 bg-red-500/10 border border-red-500/30 p-3 rounded-lg">
+          <p className="text-xs text-[#F7DC88] bg-[#7A5618]/20 border border-[#C9973E]/40 p-3 rounded-sm">
             {error}
           </p>
         )}
 
-        <div>
-          <label className="block text-xs font-medium text-zinc-400 mb-1">
+        <div className="space-y-1.5">
+          <label className="block text-[10px] uppercase tracking-[0.18em] text-[#EAEAEA]/65">
             E-mail
           </label>
           <input
@@ -62,12 +62,12 @@ export default function LoginPage() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full bg-[#18181D] border border-zinc-700 text-zinc-100 rounded-lg px-3 py-2.5 focus:outline-none focus:border-[#D4AF37]"
+            className="w-full bg-[#050505] border border-[#C9973E]/40 text-[#EAEAEA] rounded-sm px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#F7DC88]"
           />
         </div>
 
-        <div>
-          <label className="block text-xs font-medium text-zinc-400 mb-1">
+        <div className="space-y-1.5">
+          <label className="block text-[10px] uppercase tracking-[0.18em] text-[#EAEAEA]/65">
             Senha
           </label>
           <input
@@ -75,21 +75,21 @@ export default function LoginPage() {
             required
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full bg-[#18181D] border border-zinc-700 text-zinc-100 rounded-lg px-3 py-2.5 focus:outline-none focus:border-[#D4AF37]"
+            className="w-full bg-[#050505] border border-[#C9973E]/40 text-[#EAEAEA] rounded-sm px-3.5 py-2.5 text-sm focus:outline-none focus:border-[#F7DC88]"
           />
         </div>
 
         <button
           type="submit"
           disabled={loading}
-          className="w-full bg-gradient-to-r from-[#C59B38] via-[#DFBD69] to-[#B88B28] hover:brightness-110 text-zinc-950 font-bold py-2.5 rounded-lg transition cursor-pointer"
+          className="btn-gold-minimal w-full py-3 rounded-sm text-xs"
         >
-          {loading ? "Entrando..." : "Entrar"}
+          {loading ? "Entrando..." : "Acessar"}
         </button>
 
-        <p className="text-sm text-center text-zinc-400">
+        <p className="text-xs text-center text-[#EAEAEA]/60 tracking-[0.12em]">
           Ainda não tem conta?{" "}
-          <Link href="/register" className="text-[#E6C97A] font-medium underline">
+          <Link href="/register" className="text-[#F7DC88] underline">
             Cadastre-se
           </Link>
         </p>

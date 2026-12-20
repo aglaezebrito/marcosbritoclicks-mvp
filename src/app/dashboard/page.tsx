@@ -20,59 +20,65 @@ export default async function DashboardPage() {
   });
 
   return (
-    <main className="min-h-screen bg-[#09090B] py-10 px-4">
-      <div className="max-w-5xl mx-auto space-y-8">
-        <header className="flex items-center justify-between">
-          <div>
-            <h1
-              style={{ fontFamily: "var(--font-cormorant), serif" }}
-              className="text-3xl font-semibold text-zinc-100"
-            >
+    <main className="min-h-screen bg-[#050505] py-14 px-4">
+      <div className="max-w-5xl mx-auto space-y-10">
+        <header className="flex items-center justify-between gap-4">
+          <div className="space-y-1">
+            <h1 className="heading-cinzel text-gold-metallic text-2xl sm:text-3xl font-semibold">
               Painel do Fotógrafo
             </h1>
-            <p className="text-sm text-zinc-400">Olá, {session.name}</p>
+            <p className="text-xs uppercase tracking-[0.16em] text-[#EAEAEA]/60">
+              {session.name}
+            </p>
           </div>
           <LogoutButton />
         </header>
 
+        <div className="divider-gold" />
+
         <CreateEventForm />
 
-        <section className="space-y-4">
-          <h2 className="text-lg font-bold text-zinc-100">Meus Eventos</h2>
+        <section className="space-y-5">
+          <h2 className="heading-cinzel text-sm text-[#F7DC88]">
+            Meus Eventos
+          </h2>
           {events.length === 0 ? (
-            <p className="text-zinc-500 text-sm">
+            <p className="text-xs tracking-[0.12em] text-[#EAEAEA]/50">
               Você ainda não criou nenhum evento.
             </p>
           ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {events.map((ev) => (
                 <div
                   key={ev.id}
-                  className="bg-[#121216] p-5 rounded-xl border border-zinc-800 flex flex-col justify-between"
+                  className="bg-[#0B0B0D] p-6 rounded-sm border border-[#C9973E]/30 flex flex-col justify-between space-y-4"
                 >
-                  <div>
-                    <span className="text-xs font-semibold uppercase tracking-wider text-[#E6C97A]">
+                  <div className="space-y-1.5">
+                    <span className="text-[10px] uppercase tracking-[0.2em] text-[#C9973E]">
                       {ev.category}
                     </span>
-                    <h3 className="text-lg font-bold text-zinc-100 mt-1">
+                    <h3 className="font-cinzel text-base tracking-[0.16em] text-[#EAEAEA]">
                       {ev.title}
                     </h3>
-                    <p className="text-sm text-zinc-400">
-                      {ev.city}/{ev.state} •{" "}
+                    <p className="text-xs text-[#EAEAEA]/60 tracking-[0.1em]">
+                      {ev.city}/{ev.state} &bull;{" "}
                       {new Date(ev.eventDate).toLocaleDateString("pt-BR")}
                     </p>
                   </div>
-                  <div className="mt-4 pt-3 border-t border-zinc-800 flex items-center justify-between text-sm">
-                    <span className="text-zinc-400">
-                      {ev._count.photos} fotos • R${" "}
-                      {(ev.defaultPrice / 100).toFixed(2).replace(".", ",")}
-                    </span>
-                    <Link
-                      href={`/dashboard/events/${ev.id}`}
-                      className="bg-[#D4AF37]/15 border border-[#D4AF37]/30 text-[#E6C97A] hover:bg-[#D4AF37]/25 font-semibold px-3 py-1.5 rounded-lg transition"
-                    >
-                      Gerenciar Fotos →
-                    </Link>
+                  <div className="space-y-3">
+                    <div className="divider-gold" />
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="text-[#EAEAEA]/60">
+                        {ev._count.photos} fotos &bull; R${" "}
+                        {(ev.defaultPrice / 100).toFixed(2).replace(".", ",")}
+                      </span>
+                      <Link
+                        href={`/dashboard/events/${ev.id}`}
+                        className="btn-gold-minimal text-[10px] px-4 py-2 rounded-sm"
+                      >
+                        Gerenciar &rarr;
+                      </Link>
+                    </div>
                   </div>
                 </div>
               ))}

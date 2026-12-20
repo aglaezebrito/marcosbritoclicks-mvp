@@ -15,7 +15,7 @@ export function LogoutButton() {
     <button
       type="button"
       onClick={handleLogout}
-      className="text-sm text-zinc-600 hover:text-zinc-900 underline"
+      className="text-xs uppercase tracking-[0.16em] text-[#EAEAEA]/60 hover:text-[#F7DC88] underline cursor-pointer"
     >
       Sair
     </button>

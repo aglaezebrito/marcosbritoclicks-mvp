@@ -23,11 +23,11 @@ export function ConfirmSandboxButton({ orderId }: { orderId: string }) {
       type="button"
       disabled={loading}
       onClick={handleConfirm}
-      className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 rounded-xl transition"
+      className="btn-gold-minimal w-full py-3.5 rounded-sm text-xs"
     >
       {loading
-        ? "Confirmando pagamento..."
-        : "✓ Simular Pagamento Pix Aprovado (Modo Teste)"}
+        ? "Confirmando..."
+        : "Simular Pagamento Pix Aprovado (Modo Teste)"}
     </button>
   );
 }

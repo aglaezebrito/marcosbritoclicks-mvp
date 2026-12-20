@@ -1,29 +1,73 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+html {
+  color-scheme: dark;
+  background-color: #050505;
+  color: #EAEAEA;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+::selection {
+  background: rgba(201, 151, 62, 0.3);
+  color: #F7DC88;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.font-cinzel {
+  font-family: var(--font-cinzel), Georgia, serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.heading-cinzel {
+  font-family: var(--font-cinzel), Georgia, serif;
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
 }
 
-html { color-scheme: dark; }
-::selection { background: rgba(212, 175, 55, 0.3); color: #f4f4f5; }
+.text-gold-metallic {
+  background: linear-gradient(
+    135deg,
+    #7A5618 0%,
+    #C9973E 35%,
+    #F7DC88 55%,
+    #C9973E 75%,
+    #7A5618 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 10px rgba(247, 220, 136, 0.35));
+}
+
+.divider-gold {
+  height: 1px;
+  width: 100%;
+  border: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    #C9973E 25%,
+    #F7DC88 50%,
+    #C9973E 75%,
+    transparent 100%
+  );
+}
+
+.btn-gold-minimal {
+  background: transparent;
+  border: 1px solid #C9973E;
+  color: #F7DC88;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.btn-gold-minimal:hover:not(:disabled) {
+  border-color: #F7DC88;
+  background: rgba(201, 151, 62, 0.08);
+  box-shadow: 0 0 16px rgba(247, 220, 136, 0.35);
+}
+
+.btn-gold-minimal:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
