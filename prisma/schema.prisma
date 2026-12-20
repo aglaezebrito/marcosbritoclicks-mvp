@@ -1,0 +1,99 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  CUSTOMER
+  PHOTOGRAPHER
+  ADMIN
+}
+
+enum OrderStatus {
+  PENDING
+  PAID
+  CANCELED
+  REFUNDED
+}
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  passwordHash String
+  role         Role     @default(CUSTOMER)
+  pixKey       String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  events Event[]
+  photos Photo[]
+  orders Order[]
+}
+
+model Event {
+  id             String   @id @default(uuid())
+  title          String
+  slug           String   @unique
+  description    String?
+  category       String
+  city           String
+  state          String
+  eventDate      DateTime
+  coverUrl       String?
+  defaultPrice   Int      @default(1990)
+  isPublished    Boolean  @default(true)
+  photographerId String
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  photographer User    @relation(fields: [photographerId], references: [id])
+  photos       Photo[]
+}
+
+model Photo {
+  id             String   @id @default(uuid())
+  eventId        String
+  photographerId String
+  originalKey    String
+  previewUrl     String
+  priceCents     Int
+  width          Int?
+  height         Int?
+  bibNumbers     String[]
+  createdAt      DateTime @default(now())
+
+  event        Event       @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  photographer User        @relation(fields: [photographerId], references: [id])
+  orderItems   OrderItem[]
+}
+
+model Order {
+  id             String      @id @default(uuid())
+  customerId     String
+  totalCents     Int
+  status         OrderStatus @default(PENDING)
+  paymentGateway String?
+  externalPayId  String?
+  createdAt      DateTime    @default(now())
+  updatedAt      DateTime    @updatedAt
+
+  customer User        @relation(fields: [customerId], references: [id])
+  items    OrderItem[]
+}
+
+model OrderItem {
+  id         String @id @default(uuid())
+  orderId    String
+  photoId    String
+  priceCents Int
+
+  order Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  photo Photo @relation(fields: [photoId], references: [id])
+
+  @@unique([orderId, photoId])
+}
