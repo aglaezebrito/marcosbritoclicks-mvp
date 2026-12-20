@@ -23,6 +23,7 @@ export async function DELETE(
     return NextResponse.json({ error: "Sem permissão." }, { status: 403 });
   }
 
+  await prisma.orderItem.deleteMany({ where: { photoId } });
   await deleteStoredPhoto(photo.originalKey, photo.previewUrl);
   await prisma.photo.delete({ where: { id: photoId } });
 

@@ -91,7 +91,7 @@ export async function DELETE(
   const { id } = await context.params;
   const event = await prisma.event.findUnique({
     where: { id },
-    include: { photos: { select: { originalKey: true, previewUrl: true } } },
+    include: { photos: { select: { id: true, originalKey: true, previewUrl: true } } },
   });
 
   if (!event) {
@@ -100,6 +100,13 @@ export async function DELETE(
 
   if (event.photographerId !== session.userId && session.role !== "ADMIN") {
     return NextResponse.json({ error: "Sem permissão." }, { status: 403 });
+  }
+
+  const photoIds = event.photos.map((p) => p.id);
+  if (photoIds.length > 0) {
+    await prisma.orderItem.deleteMany({
+      where: { photoId: { in: photoIds } },
+    });
   }
 
   await Promise.all(
